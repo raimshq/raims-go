@@ -269,6 +269,10 @@ func validateValue(value any, s *schema, input bool, field string) error {
 			return invalidField(input, field)
 		}
 		for _, required := range s.Required {
+			// The nullable SDK field remains nil when a withdrawal omits bank details.
+			if !input && required == "bank_account" && s == schemas["Withdrawal"] {
+				continue
+			}
 			if _, ok := object.values[required]; !ok {
 				return invalidField(input, field+"."+required)
 			}

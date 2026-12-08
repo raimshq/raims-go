@@ -137,7 +137,7 @@ class Generator:
             value = value[part.replace('~1', '/').replace('~0', '~')]
         return dict(value, **{k: v for k, v in schema.items() if k != '$ref'})
 
-    def validate(self, value):
+    def validate(self, value, predicate=False):
         if isinstance(value, dict):
             kind = value.get('type')
             if isinstance(kind, list):
@@ -152,13 +152,17 @@ class Generator:
                 raise ValueError('Unsupported schema composition')
             if 'anyOf' in value:
                 branches = value['anyOf']
-                if len(branches) != 2 or sum(x.get('type') == 'null' for x in branches) != 1:
-                    raise ValueError('Only nullable anyOf is supported')
-            for v in value.values():
-                self.validate(v)
+                if not isinstance(branches, list) or not branches or any(not isinstance(branch, dict) for branch in branches):
+                    raise ValueError('Expected a nonempty anyOf')
+                if not predicate:
+                    self.normalize(value)
+            if 'not' in value and not isinstance(value['not'], dict):
+                raise ValueError('Expected a not schema object')
+            for key, child in value.items():
+                self.validate(child, predicate or key == 'not')
         elif isinstance(value, list):
             for v in value:
-                self.validate(v)
+                self.validate(v, predicate)
 
     def normalize(self, schema):
         schema = dict(schema)
@@ -171,9 +175,18 @@ class Generator:
             # The SDK type is shared by all alternatives. The pinned schema retains the patterns.
             return {'type': 'string'}
         if 'anyOf' in schema:
-            child = next(x for x in schema.pop('anyOf') if x.get('type') != 'null')
-            schema = dict(child, **schema)
-            schema['nullable'] = True
+            branches = schema.pop('anyOf')
+            concrete = [branch for branch in branches if branch.get('type') != 'null']
+            if len(concrete) == 1:
+                schema = dict(concrete[0], **schema)
+            elif isinstance(schema.get('type'), list) and set(schema['type']) == {'string', 'null'} and all(
+                    branch.get('type') == 'string' for branch in concrete):
+                # All redirect alternatives share a scalar representation; keep their predicates in runtime metadata.
+                pass
+            else:
+                raise ValueError('Cannot represent anyOf with different concrete Go types')
+            if len(concrete) != len(branches):
+                schema['nullable'] = True
         return schema
 
     def typename(self, schema_name):

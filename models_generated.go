@@ -338,40 +338,6 @@ func (v BalanceHoldReleasedWebhookEvent) MarshalJSON() ([]byte, error) {
 	return encodeResource(v.Resource, plain(v), "BalanceHoldReleasedWebhookEvent")
 }
 
-// BoletoAvailableWebhookEvent contains the fields defined by the public API.
-type BoletoAvailableWebhookEvent struct {
-	Resource `json:"-"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// Type is defined by the public API.
-	Type string `json:"type"`
-	// CreatedAt is defined by the public API.
-	CreatedAt string `json:"created_at"`
-	// Environment is defined by the public API.
-	Environment string `json:"environment"`
-	// Data is defined by the public API.
-	Data BoletoAvailableWebhookEventData `json:"data"`
-}
-
-// UnmarshalJSON validates and reads the public BoletoAvailableWebhookEvent response.
-func (v *BoletoAvailableWebhookEvent) UnmarshalJSON(data []byte) error {
-	type plain BoletoAvailableWebhookEvent
-	var decoded plain
-	resource, err := decodeResource(data, "BoletoAvailableWebhookEvent", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = BoletoAvailableWebhookEvent(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v BoletoAvailableWebhookEvent) MarshalJSON() ([]byte, error) {
-	type plain BoletoAvailableWebhookEvent
-	return encodeResource(v.Resource, plain(v), "BoletoAvailableWebhookEvent")
-}
-
 // BoletoCompensatedWebhookEvent contains the fields defined by the public API.
 type BoletoCompensatedWebhookEvent struct {
 	Resource `json:"-"`
@@ -404,40 +370,6 @@ func (v *BoletoCompensatedWebhookEvent) UnmarshalJSON(data []byte) error {
 func (v BoletoCompensatedWebhookEvent) MarshalJSON() ([]byte, error) {
 	type plain BoletoCompensatedWebhookEvent
 	return encodeResource(v.Resource, plain(v), "BoletoCompensatedWebhookEvent")
-}
-
-// BoletoIssuanceFailedWebhookEvent contains the fields defined by the public API.
-type BoletoIssuanceFailedWebhookEvent struct {
-	Resource `json:"-"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// Type is defined by the public API.
-	Type string `json:"type"`
-	// CreatedAt is defined by the public API.
-	CreatedAt string `json:"created_at"`
-	// Environment is defined by the public API.
-	Environment string `json:"environment"`
-	// Data is defined by the public API.
-	Data BoletoIssuanceFailedWebhookEventData `json:"data"`
-}
-
-// UnmarshalJSON validates and reads the public BoletoIssuanceFailedWebhookEvent response.
-func (v *BoletoIssuanceFailedWebhookEvent) UnmarshalJSON(data []byte) error {
-	type plain BoletoIssuanceFailedWebhookEvent
-	var decoded plain
-	resource, err := decodeResource(data, "BoletoIssuanceFailedWebhookEvent", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = BoletoIssuanceFailedWebhookEvent(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v BoletoIssuanceFailedWebhookEvent) MarshalJSON() ([]byte, error) {
-	type plain BoletoIssuanceFailedWebhookEvent
-	return encodeResource(v.Resource, plain(v), "BoletoIssuanceFailedWebhookEvent")
 }
 
 // BoletoOverpaymentReceivedWebhookEvent contains the fields defined by the public API.
@@ -3020,74 +2952,6 @@ func (v PaymentReceipt) MarshalJSON() ([]byte, error) {
 	return encodeResource(v.Resource, plain(v), "PaymentReceipt")
 }
 
-// PixAvailableWebhookEvent contains the fields defined by the public API.
-type PixAvailableWebhookEvent struct {
-	Resource `json:"-"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// Type is defined by the public API.
-	Type string `json:"type"`
-	// CreatedAt is defined by the public API.
-	CreatedAt string `json:"created_at"`
-	// Environment is defined by the public API.
-	Environment string `json:"environment"`
-	// Data is defined by the public API.
-	Data PixAvailableWebhookEventData `json:"data"`
-}
-
-// UnmarshalJSON validates and reads the public PixAvailableWebhookEvent response.
-func (v *PixAvailableWebhookEvent) UnmarshalJSON(data []byte) error {
-	type plain PixAvailableWebhookEvent
-	var decoded plain
-	resource, err := decodeResource(data, "PixAvailableWebhookEvent", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = PixAvailableWebhookEvent(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v PixAvailableWebhookEvent) MarshalJSON() ([]byte, error) {
-	type plain PixAvailableWebhookEvent
-	return encodeResource(v.Resource, plain(v), "PixAvailableWebhookEvent")
-}
-
-// PixIssuanceFailedWebhookEvent contains the fields defined by the public API.
-type PixIssuanceFailedWebhookEvent struct {
-	Resource `json:"-"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// Type is defined by the public API.
-	Type string `json:"type"`
-	// CreatedAt is defined by the public API.
-	CreatedAt string `json:"created_at"`
-	// Environment is defined by the public API.
-	Environment string `json:"environment"`
-	// Data is defined by the public API.
-	Data PixIssuanceFailedWebhookEventData `json:"data"`
-}
-
-// UnmarshalJSON validates and reads the public PixIssuanceFailedWebhookEvent response.
-func (v *PixIssuanceFailedWebhookEvent) UnmarshalJSON(data []byte) error {
-	type plain PixIssuanceFailedWebhookEvent
-	var decoded plain
-	resource, err := decodeResource(data, "PixIssuanceFailedWebhookEvent", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = PixIssuanceFailedWebhookEvent(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v PixIssuanceFailedWebhookEvent) MarshalJSON() ([]byte, error) {
-	type plain PixIssuanceFailedWebhookEvent
-	return encodeResource(v.Resource, plain(v), "PixIssuanceFailedWebhookEvent")
-}
-
 // PixRefundReceivedWebhookEvent contains the fields defined by the public API.
 type PixRefundReceivedWebhookEvent struct {
 	Resource `json:"-"`
@@ -4675,8 +4539,6 @@ type Withdrawal struct {
 	Status string `json:"status"`
 	// FailureReason Motivo conhecido da falha, ou null quando o saque não está em FAILED. Um motivo indisponível não deve ser interpretado como autorização para repetir o saque.
 	FailureReason *WithdrawalFailureReason `json:"failure_reason"`
-	// BankAccount Conta de destino registrada em um saque bancário, ou null quando não se aplica. O número da conta é apresentado parcialmente.
-	BankAccount *WithdrawalBankAccount `json:"bank_account"`
 	// PixDestination Destino Pix registrado para o saque, ou null quando não há dados disponíveis. A chave é apresentada parcialmente.
 	PixDestination *WithdrawalPixDestination `json:"pix_destination"`
 	// RequestedAt Instante da solicitação, em segundos Unix UTC.
@@ -4776,36 +4638,6 @@ func (v WithdrawalAutomaticSettingsChangedWebhookEvent) MarshalJSON() ([]byte, e
 	return encodeResource(v.Resource, plain(v), "WithdrawalAutomaticSettingsChangedWebhookEvent")
 }
 
-// WithdrawalBankAccount contains the fields defined by the public API.
-type WithdrawalBankAccount struct {
-	Resource `json:"-"`
-	// BankCode Código do banco de destino registrado no saque.
-	BankCode string `json:"bank_code"`
-	// Branch Agência registrada no saque, com dígito quando informado, ou null.
-	Branch *string `json:"branch"`
-	// AccountNumberMasked Número parcialmente oculto da conta de destino, com dígito quando informado, ou null.
-	AccountNumberMasked *string `json:"account_number_masked"`
-}
-
-// UnmarshalJSON validates and reads the public WithdrawalBankAccount response.
-func (v *WithdrawalBankAccount) UnmarshalJSON(data []byte) error {
-	type plain WithdrawalBankAccount
-	var decoded plain
-	resource, err := decodeResource(data, "WithdrawalBankAccount", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = WithdrawalBankAccount(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v WithdrawalBankAccount) MarshalJSON() ([]byte, error) {
-	type plain WithdrawalBankAccount
-	return encodeResource(v.Resource, plain(v), "WithdrawalBankAccount")
-}
-
 // WithdrawalCompletedWebhookEvent contains the fields defined by the public API.
 type WithdrawalCompletedWebhookEvent struct {
 	Resource `json:"-"`
@@ -4845,7 +4677,7 @@ type WithdrawalDestination struct {
 	Resource `json:"-"`
 	// ID Identificador público do destino, com prefixo wdst_. Use-o para consultar este destino; ele não identifica uma solicitação de saque.
 	ID string `json:"id"`
-	// KeyType Tipo da chave Pix: CNPJ, chave aleatória (EVP), telefone (PHONE) ou e-mail (EMAIL).
+	// KeyType Tipo da chave Pix elegível. A consulta retorna CNPJ.
 	KeyType string `json:"key_type"`
 	// KeyMasked Chave Pix parcialmente ocultada. A consulta não retorna o valor completo.
 	KeyMasked string `json:"key_masked"`
@@ -5047,7 +4879,7 @@ type WithdrawalLimits struct {
 	FeeBelowThresholdCents int64 `json:"fee_below_threshold_cents"`
 	// AvailableAmountCents Saldo disponível para retirada, em centavos de real. A solicitação também precisa respeitar os limites e a tarifa aplicáveis.
 	AvailableAmountCents int64 `json:"available_amount_cents"`
-	// DestinationConfigured Indica se há destino Pix próprio cadastrado para o saque. No Sandbox, retorna false.
+	// DestinationConfigured Indica se a chave Pix padrão corresponde ao CNPJ cadastrado da empresa. No Sandbox, retorna false.
 	DestinationConfigured bool `json:"destination_configured"`
 	// Limits Limites Pix e consumo do período atual para o contexto do destino padrão, interno ou externo. Retorna null quando o contexto não puder ser identificado ou no Sandbox.
 	Limits *WithdrawalPeriodLimits `json:"limits"`
@@ -5177,7 +5009,7 @@ func (v WithdrawalPeriodLimits) MarshalJSON() ([]byte, error) {
 // WithdrawalPixDestination contains the fields defined by the public API.
 type WithdrawalPixDestination struct {
 	Resource `json:"-"`
-	// KeyType Tipo da chave usada no saque: CNPJ, EVP (aleatória), PHONE (telefone) ou EMAIL.
+	// KeyType Tipo da chave usada no saque. O valor é CNPJ.
 	KeyType string `json:"key_type"`
 	// KeyMasked Chave Pix parcialmente oculta.
 	KeyMasked string `json:"key_masked"`
@@ -5358,36 +5190,6 @@ func (v BalanceHoldReleasedWebhookEventData) MarshalJSON() ([]byte, error) {
 	return encodeResource(v.Resource, plain(v), "BalanceHoldReleasedWebhookEventData")
 }
 
-// BoletoAvailableWebhookEventData contains the fields defined by the public API.
-type BoletoAvailableWebhookEventData struct {
-	Resource `json:"-"`
-	// Object is defined by the public API.
-	Object string `json:"object"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// PaymentMethod is defined by the public API.
-	PaymentMethod *string `json:"payment_method"`
-}
-
-// UnmarshalJSON validates and reads the public BoletoAvailableWebhookEventData response.
-func (v *BoletoAvailableWebhookEventData) UnmarshalJSON(data []byte) error {
-	type plain BoletoAvailableWebhookEventData
-	var decoded plain
-	resource, err := decodeResource(data, "BoletoAvailableWebhookEventData", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = BoletoAvailableWebhookEventData(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v BoletoAvailableWebhookEventData) MarshalJSON() ([]byte, error) {
-	type plain BoletoAvailableWebhookEventData
-	return encodeResource(v.Resource, plain(v), "BoletoAvailableWebhookEventData")
-}
-
 // BoletoCompensatedWebhookEventData contains the fields defined by the public API.
 type BoletoCompensatedWebhookEventData struct {
 	Resource `json:"-"`
@@ -5416,36 +5218,6 @@ func (v *BoletoCompensatedWebhookEventData) UnmarshalJSON(data []byte) error {
 func (v BoletoCompensatedWebhookEventData) MarshalJSON() ([]byte, error) {
 	type plain BoletoCompensatedWebhookEventData
 	return encodeResource(v.Resource, plain(v), "BoletoCompensatedWebhookEventData")
-}
-
-// BoletoIssuanceFailedWebhookEventData contains the fields defined by the public API.
-type BoletoIssuanceFailedWebhookEventData struct {
-	Resource `json:"-"`
-	// Object is defined by the public API.
-	Object string `json:"object"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// PaymentMethod is defined by the public API.
-	PaymentMethod *string `json:"payment_method"`
-}
-
-// UnmarshalJSON validates and reads the public BoletoIssuanceFailedWebhookEventData response.
-func (v *BoletoIssuanceFailedWebhookEventData) UnmarshalJSON(data []byte) error {
-	type plain BoletoIssuanceFailedWebhookEventData
-	var decoded plain
-	resource, err := decodeResource(data, "BoletoIssuanceFailedWebhookEventData", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = BoletoIssuanceFailedWebhookEventData(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v BoletoIssuanceFailedWebhookEventData) MarshalJSON() ([]byte, error) {
-	type plain BoletoIssuanceFailedWebhookEventData
-	return encodeResource(v.Resource, plain(v), "BoletoIssuanceFailedWebhookEventData")
 }
 
 // BoletoOverpaymentReceivedWebhookEventData contains the fields defined by the public API.
@@ -6102,66 +5874,6 @@ func (v *PaymentLinkUpdatedWebhookEventData) UnmarshalJSON(data []byte) error {
 func (v PaymentLinkUpdatedWebhookEventData) MarshalJSON() ([]byte, error) {
 	type plain PaymentLinkUpdatedWebhookEventData
 	return encodeResource(v.Resource, plain(v), "PaymentLinkUpdatedWebhookEventData")
-}
-
-// PixAvailableWebhookEventData contains the fields defined by the public API.
-type PixAvailableWebhookEventData struct {
-	Resource `json:"-"`
-	// Object is defined by the public API.
-	Object string `json:"object"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// PaymentMethod is defined by the public API.
-	PaymentMethod *string `json:"payment_method"`
-}
-
-// UnmarshalJSON validates and reads the public PixAvailableWebhookEventData response.
-func (v *PixAvailableWebhookEventData) UnmarshalJSON(data []byte) error {
-	type plain PixAvailableWebhookEventData
-	var decoded plain
-	resource, err := decodeResource(data, "PixAvailableWebhookEventData", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = PixAvailableWebhookEventData(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v PixAvailableWebhookEventData) MarshalJSON() ([]byte, error) {
-	type plain PixAvailableWebhookEventData
-	return encodeResource(v.Resource, plain(v), "PixAvailableWebhookEventData")
-}
-
-// PixIssuanceFailedWebhookEventData contains the fields defined by the public API.
-type PixIssuanceFailedWebhookEventData struct {
-	Resource `json:"-"`
-	// Object is defined by the public API.
-	Object string `json:"object"`
-	// ID is defined by the public API.
-	ID string `json:"id"`
-	// PaymentMethod is defined by the public API.
-	PaymentMethod *string `json:"payment_method"`
-}
-
-// UnmarshalJSON validates and reads the public PixIssuanceFailedWebhookEventData response.
-func (v *PixIssuanceFailedWebhookEventData) UnmarshalJSON(data []byte) error {
-	type plain PixIssuanceFailedWebhookEventData
-	var decoded plain
-	resource, err := decodeResource(data, "PixIssuanceFailedWebhookEventData", &decoded)
-	if err != nil {
-		return err
-	}
-	*v = PixIssuanceFailedWebhookEventData(decoded)
-	v.Resource = resource
-	return nil
-}
-
-// MarshalJSON encodes typed fields and future fields, preserving received field presence.
-func (v PixIssuanceFailedWebhookEventData) MarshalJSON() ([]byte, error) {
-	type plain PixIssuanceFailedWebhookEventData
-	return encodeResource(v.Resource, plain(v), "PixIssuanceFailedWebhookEventData")
 }
 
 // PixRefundReceivedWebhookEventData contains the fields defined by the public API.

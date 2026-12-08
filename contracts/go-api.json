@@ -779,120 +779,6 @@
       "type": "func(context.Context, ...RequestOption) (*Balance, error)",
       "receiver": "*BalancesService"
     },
-    "BoletoAvailableWebhookEvent": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "Type",
-          "type": "string",
-          "tag": "json:\"type\""
-        },
-        {
-          "name": "CreatedAt",
-          "type": "string",
-          "tag": "json:\"created_at\""
-        },
-        {
-          "name": "Environment",
-          "type": "string",
-          "tag": "json:\"environment\""
-        },
-        {
-          "name": "Data",
-          "type": "BoletoAvailableWebhookEventData",
-          "tag": "json:\"data\""
-        }
-      ]
-    },
-    "BoletoAvailableWebhookEvent.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "BoletoAvailableWebhookEvent"
-    },
-    "BoletoAvailableWebhookEvent.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*BoletoAvailableWebhookEvent"
-    },
-    "BoletoAvailableWebhookEventData": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "Object",
-          "type": "string",
-          "tag": "json:\"object\""
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "PaymentMethod",
-          "type": "*string",
-          "tag": "json:\"payment_method\""
-        }
-      ]
-    },
-    "BoletoAvailableWebhookEventData.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "BoletoAvailableWebhookEventData"
-    },
-    "BoletoAvailableWebhookEventData.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*BoletoAvailableWebhookEventData"
-    },
-    "BoletoAvailableWebhookEventDataPaymentMethodBoleto": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"boleto\""
-    },
-    "BoletoAvailableWebhookEventDataPaymentMethodCreditCard": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"credit_card\""
-    },
-    "BoletoAvailableWebhookEventDataPaymentMethodDebit": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"debit\""
-    },
-    "BoletoAvailableWebhookEventDataPaymentMethodPix": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"pix\""
-    },
-    "BoletoAvailableWebhookEventEnvironmentProduction": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"production\""
-    },
-    "BoletoAvailableWebhookEventEnvironmentSandbox": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"sandbox\""
-    },
     "BoletoCompensatedWebhookEvent": {
       "kind": "type",
       "type": "struct",
@@ -1003,120 +889,6 @@
       "value": "\"production\""
     },
     "BoletoCompensatedWebhookEventEnvironmentSandbox": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"sandbox\""
-    },
-    "BoletoIssuanceFailedWebhookEvent": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "Type",
-          "type": "string",
-          "tag": "json:\"type\""
-        },
-        {
-          "name": "CreatedAt",
-          "type": "string",
-          "tag": "json:\"created_at\""
-        },
-        {
-          "name": "Environment",
-          "type": "string",
-          "tag": "json:\"environment\""
-        },
-        {
-          "name": "Data",
-          "type": "BoletoIssuanceFailedWebhookEventData",
-          "tag": "json:\"data\""
-        }
-      ]
-    },
-    "BoletoIssuanceFailedWebhookEvent.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "BoletoIssuanceFailedWebhookEvent"
-    },
-    "BoletoIssuanceFailedWebhookEvent.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*BoletoIssuanceFailedWebhookEvent"
-    },
-    "BoletoIssuanceFailedWebhookEventData": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "Object",
-          "type": "string",
-          "tag": "json:\"object\""
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "PaymentMethod",
-          "type": "*string",
-          "tag": "json:\"payment_method\""
-        }
-      ]
-    },
-    "BoletoIssuanceFailedWebhookEventData.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "BoletoIssuanceFailedWebhookEventData"
-    },
-    "BoletoIssuanceFailedWebhookEventData.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*BoletoIssuanceFailedWebhookEventData"
-    },
-    "BoletoIssuanceFailedWebhookEventDataPaymentMethodBoleto": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"boleto\""
-    },
-    "BoletoIssuanceFailedWebhookEventDataPaymentMethodCreditCard": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"credit_card\""
-    },
-    "BoletoIssuanceFailedWebhookEventDataPaymentMethodDebit": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"debit\""
-    },
-    "BoletoIssuanceFailedWebhookEventDataPaymentMethodPix": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"pix\""
-    },
-    "BoletoIssuanceFailedWebhookEventEnvironmentProduction": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"production\""
-    },
-    "BoletoIssuanceFailedWebhookEventEnvironmentSandbox": {
       "kind": "const",
       "type": "untyped string",
       "value": "\"sandbox\""
@@ -6782,6 +6554,206 @@
         }
       ]
     },
+    "ListWebhookDeliveriesParamsEventTypeAccountRestored": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"account.restored\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeBalanceHoldCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"balance.hold.created\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeBalanceHoldReleased": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"balance.hold.released\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeBoletoCompensated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.compensated\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeBoletoOverpaymentReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.overpayment_received\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeBoletoPartialSettlementDetected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.partial_settlement_detected\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargeCanceled": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.canceled\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargeCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.created\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargeExpired": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.expired\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargeFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.failed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargeFullyRefunded": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.fully_refunded\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargePaid": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.paid\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargePartiallyRefunded": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.partially_refunded\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargePaymentInstructionsAvailable": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.payment_instructions_available\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargePaymentInstructionsFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.payment_instructions_failed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeChargeUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.updated\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeCustomerCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.created\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeCustomerDeleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.deleted\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeCustomerUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.updated\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeDisputeClosed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.closed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeDisputeFundsDebited": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.funds_debited\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeDisputeOpened": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.opened\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeDisputeUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.updated\""
+    },
+    "ListWebhookDeliveriesParamsEventTypePaymentLinkCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"payment_link.created\""
+    },
+    "ListWebhookDeliveriesParamsEventTypePaymentLinkUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"payment_link.updated\""
+    },
+    "ListWebhookDeliveriesParamsEventTypePixRefundReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"pix_refund.received\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeRefundAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.accepted\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeRefundCompleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.completed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeRefundFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.failed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeRefundReconciliationRequired": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.reconciliation_required\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeRefundRequested": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.requested\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeStatementCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"statement.created\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeTedReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"ted.received\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeWebhookTest": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"webhook.test\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeWithdrawalAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.accepted\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeWithdrawalAutomaticSettingsChanged": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.automatic_settings_changed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeWithdrawalCompleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.completed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeWithdrawalDestinationChanged": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.destination_changed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeWithdrawalFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.failed\""
+    },
+    "ListWebhookDeliveriesParamsEventTypeWithdrawalRequested": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.requested\""
+    },
     "ListWebhookDeliveriesParamsStatusCanceled": {
       "kind": "const",
       "type": "untyped string",
@@ -6868,6 +6840,206 @@
           "tag": "json:\"created_lte,omitzero\""
         }
       ]
+    },
+    "ListWebhookEventsParamsEventTypeAccountRestored": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"account.restored\""
+    },
+    "ListWebhookEventsParamsEventTypeBalanceHoldCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"balance.hold.created\""
+    },
+    "ListWebhookEventsParamsEventTypeBalanceHoldReleased": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"balance.hold.released\""
+    },
+    "ListWebhookEventsParamsEventTypeBoletoCompensated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.compensated\""
+    },
+    "ListWebhookEventsParamsEventTypeBoletoOverpaymentReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.overpayment_received\""
+    },
+    "ListWebhookEventsParamsEventTypeBoletoPartialSettlementDetected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.partial_settlement_detected\""
+    },
+    "ListWebhookEventsParamsEventTypeChargeCanceled": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.canceled\""
+    },
+    "ListWebhookEventsParamsEventTypeChargeCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.created\""
+    },
+    "ListWebhookEventsParamsEventTypeChargeExpired": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.expired\""
+    },
+    "ListWebhookEventsParamsEventTypeChargeFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.failed\""
+    },
+    "ListWebhookEventsParamsEventTypeChargeFullyRefunded": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.fully_refunded\""
+    },
+    "ListWebhookEventsParamsEventTypeChargePaid": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.paid\""
+    },
+    "ListWebhookEventsParamsEventTypeChargePartiallyRefunded": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.partially_refunded\""
+    },
+    "ListWebhookEventsParamsEventTypeChargePaymentInstructionsAvailable": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.payment_instructions_available\""
+    },
+    "ListWebhookEventsParamsEventTypeChargePaymentInstructionsFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.payment_instructions_failed\""
+    },
+    "ListWebhookEventsParamsEventTypeChargeUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.updated\""
+    },
+    "ListWebhookEventsParamsEventTypeCustomerCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.created\""
+    },
+    "ListWebhookEventsParamsEventTypeCustomerDeleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.deleted\""
+    },
+    "ListWebhookEventsParamsEventTypeCustomerUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.updated\""
+    },
+    "ListWebhookEventsParamsEventTypeDisputeClosed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.closed\""
+    },
+    "ListWebhookEventsParamsEventTypeDisputeFundsDebited": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.funds_debited\""
+    },
+    "ListWebhookEventsParamsEventTypeDisputeOpened": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.opened\""
+    },
+    "ListWebhookEventsParamsEventTypeDisputeUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.updated\""
+    },
+    "ListWebhookEventsParamsEventTypePaymentLinkCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"payment_link.created\""
+    },
+    "ListWebhookEventsParamsEventTypePaymentLinkUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"payment_link.updated\""
+    },
+    "ListWebhookEventsParamsEventTypePixRefundReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"pix_refund.received\""
+    },
+    "ListWebhookEventsParamsEventTypeRefundAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.accepted\""
+    },
+    "ListWebhookEventsParamsEventTypeRefundCompleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.completed\""
+    },
+    "ListWebhookEventsParamsEventTypeRefundFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.failed\""
+    },
+    "ListWebhookEventsParamsEventTypeRefundReconciliationRequired": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.reconciliation_required\""
+    },
+    "ListWebhookEventsParamsEventTypeRefundRequested": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.requested\""
+    },
+    "ListWebhookEventsParamsEventTypeStatementCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"statement.created\""
+    },
+    "ListWebhookEventsParamsEventTypeTedReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"ted.received\""
+    },
+    "ListWebhookEventsParamsEventTypeWebhookTest": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"webhook.test\""
+    },
+    "ListWebhookEventsParamsEventTypeWithdrawalAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.accepted\""
+    },
+    "ListWebhookEventsParamsEventTypeWithdrawalAutomaticSettingsChanged": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.automatic_settings_changed\""
+    },
+    "ListWebhookEventsParamsEventTypeWithdrawalCompleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.completed\""
+    },
+    "ListWebhookEventsParamsEventTypeWithdrawalDestinationChanged": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.destination_changed\""
+    },
+    "ListWebhookEventsParamsEventTypeWithdrawalFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.failed\""
+    },
+    "ListWebhookEventsParamsEventTypeWithdrawalRequested": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.requested\""
     },
     "ListWebhooksParams": {
       "kind": "type",
@@ -7726,234 +7898,6 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*PaymentReceipt"
-    },
-    "PixAvailableWebhookEvent": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "Type",
-          "type": "string",
-          "tag": "json:\"type\""
-        },
-        {
-          "name": "CreatedAt",
-          "type": "string",
-          "tag": "json:\"created_at\""
-        },
-        {
-          "name": "Environment",
-          "type": "string",
-          "tag": "json:\"environment\""
-        },
-        {
-          "name": "Data",
-          "type": "PixAvailableWebhookEventData",
-          "tag": "json:\"data\""
-        }
-      ]
-    },
-    "PixAvailableWebhookEvent.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "PixAvailableWebhookEvent"
-    },
-    "PixAvailableWebhookEvent.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*PixAvailableWebhookEvent"
-    },
-    "PixAvailableWebhookEventData": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "Object",
-          "type": "string",
-          "tag": "json:\"object\""
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "PaymentMethod",
-          "type": "*string",
-          "tag": "json:\"payment_method\""
-        }
-      ]
-    },
-    "PixAvailableWebhookEventData.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "PixAvailableWebhookEventData"
-    },
-    "PixAvailableWebhookEventData.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*PixAvailableWebhookEventData"
-    },
-    "PixAvailableWebhookEventDataPaymentMethodBoleto": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"boleto\""
-    },
-    "PixAvailableWebhookEventDataPaymentMethodCreditCard": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"credit_card\""
-    },
-    "PixAvailableWebhookEventDataPaymentMethodDebit": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"debit\""
-    },
-    "PixAvailableWebhookEventDataPaymentMethodPix": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"pix\""
-    },
-    "PixAvailableWebhookEventEnvironmentProduction": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"production\""
-    },
-    "PixAvailableWebhookEventEnvironmentSandbox": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"sandbox\""
-    },
-    "PixIssuanceFailedWebhookEvent": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "Type",
-          "type": "string",
-          "tag": "json:\"type\""
-        },
-        {
-          "name": "CreatedAt",
-          "type": "string",
-          "tag": "json:\"created_at\""
-        },
-        {
-          "name": "Environment",
-          "type": "string",
-          "tag": "json:\"environment\""
-        },
-        {
-          "name": "Data",
-          "type": "PixIssuanceFailedWebhookEventData",
-          "tag": "json:\"data\""
-        }
-      ]
-    },
-    "PixIssuanceFailedWebhookEvent.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "PixIssuanceFailedWebhookEvent"
-    },
-    "PixIssuanceFailedWebhookEvent.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*PixIssuanceFailedWebhookEvent"
-    },
-    "PixIssuanceFailedWebhookEventData": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "Object",
-          "type": "string",
-          "tag": "json:\"object\""
-        },
-        {
-          "name": "ID",
-          "type": "string",
-          "tag": "json:\"id\""
-        },
-        {
-          "name": "PaymentMethod",
-          "type": "*string",
-          "tag": "json:\"payment_method\""
-        }
-      ]
-    },
-    "PixIssuanceFailedWebhookEventData.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "PixIssuanceFailedWebhookEventData"
-    },
-    "PixIssuanceFailedWebhookEventData.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*PixIssuanceFailedWebhookEventData"
-    },
-    "PixIssuanceFailedWebhookEventDataPaymentMethodBoleto": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"boleto\""
-    },
-    "PixIssuanceFailedWebhookEventDataPaymentMethodCreditCard": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"credit_card\""
-    },
-    "PixIssuanceFailedWebhookEventDataPaymentMethodDebit": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"debit\""
-    },
-    "PixIssuanceFailedWebhookEventDataPaymentMethodPix": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"pix\""
-    },
-    "PixIssuanceFailedWebhookEventEnvironmentProduction": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"production\""
-    },
-    "PixIssuanceFailedWebhookEventEnvironmentSandbox": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"sandbox\""
     },
     "PixRefundReceivedWebhookEvent": {
       "kind": "type",
@@ -10164,6 +10108,201 @@
         }
       ]
     },
+    "UpdateWebhookParamsEventsItemAccountRestored": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"account.restored\""
+    },
+    "UpdateWebhookParamsEventsItemBalanceHoldCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"balance.hold.created\""
+    },
+    "UpdateWebhookParamsEventsItemBalanceHoldReleased": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"balance.hold.released\""
+    },
+    "UpdateWebhookParamsEventsItemBoletoCompensated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.compensated\""
+    },
+    "UpdateWebhookParamsEventsItemBoletoOverpaymentReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.overpayment_received\""
+    },
+    "UpdateWebhookParamsEventsItemBoletoPartialSettlementDetected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"boleto.partial_settlement_detected\""
+    },
+    "UpdateWebhookParamsEventsItemChargeCanceled": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.canceled\""
+    },
+    "UpdateWebhookParamsEventsItemChargeCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.created\""
+    },
+    "UpdateWebhookParamsEventsItemChargeExpired": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.expired\""
+    },
+    "UpdateWebhookParamsEventsItemChargeFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.failed\""
+    },
+    "UpdateWebhookParamsEventsItemChargeFullyRefunded": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.fully_refunded\""
+    },
+    "UpdateWebhookParamsEventsItemChargePaid": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.paid\""
+    },
+    "UpdateWebhookParamsEventsItemChargePartiallyRefunded": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.partially_refunded\""
+    },
+    "UpdateWebhookParamsEventsItemChargePaymentInstructionsAvailable": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.payment_instructions_available\""
+    },
+    "UpdateWebhookParamsEventsItemChargePaymentInstructionsFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.payment_instructions_failed\""
+    },
+    "UpdateWebhookParamsEventsItemChargeUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge.updated\""
+    },
+    "UpdateWebhookParamsEventsItemCustomerCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.created\""
+    },
+    "UpdateWebhookParamsEventsItemCustomerDeleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.deleted\""
+    },
+    "UpdateWebhookParamsEventsItemCustomerUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"customer.updated\""
+    },
+    "UpdateWebhookParamsEventsItemDisputeClosed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.closed\""
+    },
+    "UpdateWebhookParamsEventsItemDisputeFundsDebited": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.funds_debited\""
+    },
+    "UpdateWebhookParamsEventsItemDisputeOpened": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.opened\""
+    },
+    "UpdateWebhookParamsEventsItemDisputeUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"dispute.updated\""
+    },
+    "UpdateWebhookParamsEventsItemPaymentLinkCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"payment_link.created\""
+    },
+    "UpdateWebhookParamsEventsItemPaymentLinkUpdated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"payment_link.updated\""
+    },
+    "UpdateWebhookParamsEventsItemPixRefundReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"pix_refund.received\""
+    },
+    "UpdateWebhookParamsEventsItemRefundAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.accepted\""
+    },
+    "UpdateWebhookParamsEventsItemRefundCompleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.completed\""
+    },
+    "UpdateWebhookParamsEventsItemRefundFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.failed\""
+    },
+    "UpdateWebhookParamsEventsItemRefundReconciliationRequired": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.reconciliation_required\""
+    },
+    "UpdateWebhookParamsEventsItemRefundRequested": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund.requested\""
+    },
+    "UpdateWebhookParamsEventsItemStatementCreated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"statement.created\""
+    },
+    "UpdateWebhookParamsEventsItemTedReceived": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"ted.received\""
+    },
+    "UpdateWebhookParamsEventsItemWithdrawalAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.accepted\""
+    },
+    "UpdateWebhookParamsEventsItemWithdrawalAutomaticSettingsChanged": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.automatic_settings_changed\""
+    },
+    "UpdateWebhookParamsEventsItemWithdrawalCompleted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.completed\""
+    },
+    "UpdateWebhookParamsEventsItemWithdrawalDestinationChanged": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.destination_changed\""
+    },
+    "UpdateWebhookParamsEventsItemWithdrawalFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.failed\""
+    },
+    "UpdateWebhookParamsEventsItemWithdrawalRequested": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"withdrawal.requested\""
+    },
     "ValidationError": {
       "kind": "type",
       "type": "struct",
@@ -10190,7 +10329,7 @@
     "Version": {
       "kind": "const",
       "type": "untyped string",
-      "value": "\"0.2.1\""
+      "value": "\"0.3.0\""
     },
     "Webhook": {
       "kind": "type",
@@ -11867,11 +12006,6 @@
           "tag": "json:\"failure_reason\""
         },
         {
-          "name": "BankAccount",
-          "type": "*WithdrawalBankAccount",
-          "tag": "json:\"bank_account\""
-        },
-        {
           "name": "PixDestination",
           "type": "*WithdrawalPixDestination",
           "tag": "json:\"pix_destination\""
@@ -12115,43 +12249,6 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
-    },
-    "WithdrawalBankAccount": {
-      "kind": "type",
-      "type": "struct",
-      "fields": [
-        {
-          "name": "Resource",
-          "type": "Resource",
-          "tag": "json:\"-\"",
-          "embedded": true
-        },
-        {
-          "name": "BankCode",
-          "type": "string",
-          "tag": "json:\"bank_code\""
-        },
-        {
-          "name": "Branch",
-          "type": "*string",
-          "tag": "json:\"branch\""
-        },
-        {
-          "name": "AccountNumberMasked",
-          "type": "*string",
-          "tag": "json:\"account_number_masked\""
-        }
-      ]
-    },
-    "WithdrawalBankAccount.MarshalJSON": {
-      "kind": "method",
-      "type": "func() ([]byte, error)",
-      "receiver": "WithdrawalBankAccount"
-    },
-    "WithdrawalBankAccount.UnmarshalJSON": {
-      "kind": "method",
-      "type": "func([]byte) error",
-      "receiver": "*WithdrawalBankAccount"
     },
     "WithdrawalCompletedWebhookEvent": {
       "kind": "type",
@@ -12423,21 +12520,6 @@
       "type": "untyped string",
       "value": "\"CNPJ\""
     },
-    "WithdrawalDestinationKeyTypeEMAIL": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"EMAIL\""
-    },
-    "WithdrawalDestinationKeyTypeEVP": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"EVP\""
-    },
-    "WithdrawalDestinationKeyTypePHONE": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"PHONE\""
-    },
     "WithdrawalDestinationListPage": {
       "kind": "type",
       "type": "struct",
@@ -12687,11 +12769,6 @@
       "type": "untyped string",
       "value": "\"ABOVE_MAXIMUM_WITHDRAWAL\""
     },
-    "WithdrawalFailureReasonCodeBANKACCOUNTUNAVAILABLE": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"BANK_ACCOUNT_UNAVAILABLE\""
-    },
     "WithdrawalFailureReasonCodeBANKPROCESSINGFAILURE": {
       "kind": "const",
       "type": "untyped string",
@@ -12701,11 +12778,6 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"BANK_TIMEOUT\""
-    },
-    "WithdrawalFailureReasonCodeBANKUNSUPPORTED": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"BANK_UNSUPPORTED\""
     },
     "WithdrawalFailureReasonCodeBELOWMINIMUMWITHDRAWAL": {
       "kind": "const",
@@ -12732,15 +12804,10 @@
       "type": "untyped string",
       "value": "\"INTERNAL_ERROR\""
     },
-    "WithdrawalFailureReasonCodeINVALIDACCOUNTTYPE": {
+    "WithdrawalFailureReasonCodeINVALIDPIXDESTINATION": {
       "kind": "const",
       "type": "untyped string",
-      "value": "\"INVALID_ACCOUNT_TYPE\""
-    },
-    "WithdrawalFailureReasonCodeINVALIDBANKACCOUNT": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"INVALID_BANK_ACCOUNT\""
+      "value": "\"INVALID_PIX_DESTINATION\""
     },
     "WithdrawalFailureReasonCodeRISKPOLICYREJECTED": {
       "kind": "const",
@@ -13011,21 +13078,6 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"CNPJ\""
-    },
-    "WithdrawalPixDestinationKeyTypeEMAIL": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"EMAIL\""
-    },
-    "WithdrawalPixDestinationKeyTypeEVP": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"EVP\""
-    },
-    "WithdrawalPixDestinationKeyTypePHONE": {
-      "kind": "const",
-      "type": "untyped string",
-      "value": "\"PHONE\""
     },
     "WithdrawalRequestedWebhookEvent": {
       "kind": "type",

@@ -6,7 +6,9 @@ import (
 	"encoding/json"
 	"io"
 	"math/big"
+	"net/url"
 	"reflect"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -28,7 +30,11 @@ type schema struct {
 	Items      *schema            `json:"items"`
 	Additional json.RawMessage    `json:"additionalProperties"`
 	AnyOf      []*schema          `json:"anyOf"`
+	Not        *schema            `json:"not"`
+	Const      json.RawMessage    `json:"const"`
 	Pattern    string             `json:"pattern"`
+	Format     string             `json:"format"`
+	MaxLength  *int               `json:"maxLength"`
 	kind       string
 	allowsNull bool
 	additional *schema
@@ -101,6 +107,7 @@ func prepareSchema(s *schema) {
 	for _, branch := range s.AnyOf {
 		prepareSchema(branch)
 	}
+	prepareSchema(s.Not)
 }
 
 type valueSpan struct{ start, end int }
@@ -206,7 +213,7 @@ func resolveSchema(s *schema) *schema {
 }
 func concreteSchema(s *schema) *schema {
 	s = resolveSchema(s)
-	if s != nil && len(s.AnyOf) > 0 {
+	if s != nil && len(s.Type) == 0 && len(s.AnyOf) > 0 {
 		for _, branch := range s.AnyOf {
 			candidate := resolveSchema(branch)
 			if candidate != nil && (candidate.kind != "" || candidate.Ref != "") {
@@ -252,6 +259,14 @@ func exactInteger(number json.Number) (int64, bool) {
 	return rational.Num().Int64(), true
 }
 func validateValue(value any, s *schema, input bool, field string) error {
+	s = resolveSchema(s)
+	if s == nil {
+		return &ProtocolError{Reason: "unknown generated schema"}
+	}
+	if input && (s.Not != nil && matchesPredicate(value, s.Not) ||
+		len(s.Type) != 0 && len(s.AnyOf) != 0 && !matchesPredicate(value, s)) {
+		return invalidField(input, field)
+	}
 	if value == nil {
 		if acceptsNull(s) {
 			return nil
@@ -259,9 +274,6 @@ func validateValue(value any, s *schema, input bool, field string) error {
 		return invalidField(input, field)
 	}
 	s = concreteSchema(s)
-	if s == nil {
-		return &ProtocolError{Reason: "unknown generated schema"}
-	}
 	switch s.kind {
 	case "object":
 		object, ok := value.(*jsonObject)
@@ -269,10 +281,6 @@ func validateValue(value any, s *schema, input bool, field string) error {
 			return invalidField(input, field)
 		}
 		for _, required := range s.Required {
-			// The nullable SDK field remains nil when a withdrawal omits bank details.
-			if !input && required == "bank_account" && s == schemas["Withdrawal"] {
-				continue
-			}
 			if _, ok := object.values[required]; !ok {
 				return invalidField(input, field+"."+required)
 			}
@@ -326,6 +334,92 @@ func validateValue(value any, s *schema, input bool, field string) error {
 		return invalidField(input, field)
 	}
 	return nil
+}
+
+var unicodePatternEscape = regexp.MustCompile(`\\u([0-9A-Fa-f]{4})`)
+
+func matchesPredicate(value any, s *schema) bool {
+	s = resolveSchema(s)
+	if s == nil {
+		return false
+	}
+	if len(s.Type) != 0 {
+		switch item := value.(type) {
+		case nil:
+			if !s.allowsNull {
+				return false
+			}
+		case *jsonObject:
+			if s.kind != "object" {
+				return false
+			}
+		case []any:
+			if s.kind != "array" {
+				return false
+			}
+		case string:
+			if s.Format == "uri" {
+				item = strings.TrimSpace(item)
+				parsed, err := url.Parse(item)
+				if err != nil || !parsed.IsAbs() || strings.IndexFunc(item, func(character rune) bool {
+					return character <= ' ' || character == '\x7f'
+				}) >= 0 {
+					return false
+				}
+			}
+			if s.kind != "string" || s.MaxLength != nil && utf8.RuneCountInString(item) > *s.MaxLength {
+				return false
+			}
+			if s.Pattern != "" {
+				pattern := unicodePatternEscape.ReplaceAllStringFunc(s.Pattern, func(escape string) string {
+					return `\x{` + escape[2:] + `}`
+				})
+				if matches, err := regexp.MatchString(pattern, item); err != nil || !matches {
+					return false
+				}
+			}
+		case json.Number:
+			if _, ok := exactInteger(item); s.kind != "number" && !(s.kind == "integer" && ok) {
+				return false
+			}
+		case bool:
+			if s.kind != "boolean" {
+				return false
+			}
+		default:
+			return false
+		}
+	}
+	if len(s.Const) != 0 {
+		actual, err := json.Marshal(value)
+		if err != nil || !bytes.Equal(actual, s.Const) {
+			return false
+		}
+	}
+	if object, ok := value.(*jsonObject); ok {
+		for _, required := range s.Required {
+			if _, exists := object.values[required]; !exists {
+				return false
+			}
+		}
+		for key, property := range s.Properties {
+			if child, exists := object.values[key]; exists && !matchesPredicate(child, property) {
+				return false
+			}
+		}
+	}
+	if s.Not != nil && matchesPredicate(value, s.Not) {
+		return false
+	}
+	if len(s.AnyOf) != 0 {
+		for _, branch := range s.AnyOf {
+			if matchesPredicate(value, branch) {
+				return true
+			}
+		}
+		return false
+	}
+	return true
 }
 func invalidField(input bool, field string) error {
 	if input {

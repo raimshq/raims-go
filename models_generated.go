@@ -48,16 +48,16 @@ func (v AccountContext) MarshalJSON() ([]byte, error) {
 	return encodeResource(v.Resource, plain(v), "AccountContext")
 }
 
-// AccountFee Componentes da tarifa vigente. As parcelas percentual e fixa podem estar presentes na mesma condição comercial.
+// AccountFee Componentes da tarifa vigente. As parcelas percentual e fixa podem coexistir. Quando as duas são zero ou null, o plano é isento da taxa de processamento e os limites retornam null.
 type AccountFee struct {
 	Resource `json:"-"`
 	// PercentageRate Percentual da tarifa. Por exemplo, 0.8 representa 0,8%. Retorna null quando não houver parcela percentual informada.
 	PercentageRate *json.Number `json:"percentage_rate"`
 	// FixedFeeCents Parcela fixa da tarifa, em centavos de real. Por exemplo, 85 representa R$ 0,85. Retorna null quando não houver parcela fixa informada.
 	FixedFeeCents *int64 `json:"fixed_fee_cents"`
-	// MinimumFeeCents Valor mínimo da tarifa, em centavos de real, ou null quando não houver mínimo informado.
+	// MinimumFeeCents Valor mínimo da tarifa, em centavos de real. Retorna null quando o mínimo está ausente ou quando o plano é isento.
 	MinimumFeeCents *int64 `json:"minimum_fee_cents"`
-	// MaximumFeeCents Valor máximo da tarifa, em centavos de real, ou null quando não houver máximo informado.
+	// MaximumFeeCents Valor máximo da tarifa, em centavos de real. Retorna null quando o máximo está ausente ou quando o plano é isento.
 	MaximumFeeCents *int64 `json:"maximum_fee_cents"`
 }
 
@@ -5109,6 +5109,8 @@ type AccountRestoredWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// Status is defined by the public API.
+	Status *string `json:"status"`
 }
 
 // UnmarshalJSON validates and reads the public AccountRestoredWebhookEventData response.
@@ -5139,6 +5141,16 @@ type BalanceHoldCreatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// StatementID is defined by the public API.
+	StatementID *string `json:"statement_id"`
+	// BlockedDeltaCents is defined by the public API.
+	BlockedDeltaCents *int64 `json:"blocked_delta_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// HoldOrigin Origem MED do bloqueio ou da liberação, quando confirmada pelo provedor.
+	HoldOrigin *string `json:"hold_origin"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public BalanceHoldCreatedWebhookEventData response.
@@ -5169,6 +5181,20 @@ type BalanceHoldReleasedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// StatementID is defined by the public API.
+	StatementID *string `json:"statement_id"`
+	// BlockedDeltaCents is defined by the public API.
+	BlockedDeltaCents *int64 `json:"blocked_delta_cents"`
+	// ConsumedAmountCents Total já consumido do bloqueio antes da liberação, em centavos.
+	ConsumedAmountCents *int64 `json:"consumed_amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// HoldOrigin Origem MED do bloqueio ou da liberação, quando confirmada pelo provedor.
+	HoldOrigin *string `json:"hold_origin"`
+	// HoldStatementID Identificador do lançamento do bloqueio original, quando o vínculo estiver comprovado.
+	HoldStatementID *string `json:"hold_statement_id"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public BalanceHoldReleasedWebhookEventData response.
@@ -5199,6 +5225,16 @@ type BoletoCompensatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// ProviderUpdatedAt Instante da atualização do boleto informada pelo provedor em produção, em segundos Unix UTC.
+	ProviderUpdatedAt *int64 `json:"provider_updated_at"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
 }
 
 // UnmarshalJSON validates and reads the public BoletoCompensatedWebhookEventData response.
@@ -5231,10 +5267,20 @@ type BoletoOverpaymentReceivedWebhookEventData struct {
 	PaymentMethod *string `json:"payment_method"`
 	// StatementID is defined by the public API.
 	StatementID *string `json:"statement_id"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
 	// CreditDeltaCents is defined by the public API.
 	CreditDeltaCents *int64 `json:"credit_delta_cents"`
+	// ConfirmedAmountCents is defined by the public API.
+	ConfirmedAmountCents *int64 `json:"confirmed_amount_cents"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public BoletoOverpaymentReceivedWebhookEventData response.
@@ -5265,6 +5311,20 @@ type BoletoPartialSettlementDetectedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// ObservedAmountCents is defined by the public API.
+	ObservedAmountCents *int64 `json:"observed_amount_cents"`
+	// RemainingAmountCents is defined by the public API.
+	RemainingAmountCents *int64 `json:"remaining_amount_cents"`
+	// ProviderUpdatedAt Instante da atualização do boleto informada pelo provedor em produção, em segundos Unix UTC.
+	ProviderUpdatedAt *int64 `json:"provider_updated_at"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
 }
 
 // UnmarshalJSON validates and reads the public BoletoPartialSettlementDetectedWebhookEventData response.
@@ -5295,6 +5355,18 @@ type ChargeCanceledWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// FailureReasonCode is defined by the public API.
+	FailureReasonCode *string `json:"failure_reason_code"`
+	// CancellationReason is defined by the public API.
+	CancellationReason *string `json:"cancellation_reason"`
 }
 
 // UnmarshalJSON validates and reads the public ChargeCanceledWebhookEventData response.
@@ -5325,6 +5397,20 @@ type ChargeCreatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// PaymentLinkID Identificador público do link gerado junto com a cobrança, quando disponível.
+	PaymentLinkID *string `json:"payment_link_id"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// CustomerID is defined by the public API.
+	CustomerID *string `json:"customer_id"`
+	// PaymentMethodTypes Meios de pagamento configurados para a cobrança no momento da criação.
+	PaymentMethodTypes *[]int64 `json:"payment_method_types"`
 }
 
 // UnmarshalJSON validates and reads the public ChargeCreatedWebhookEventData response.
@@ -5355,6 +5441,14 @@ type ChargeExpiredWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
 }
 
 // UnmarshalJSON validates and reads the public ChargeExpiredWebhookEventData response.
@@ -5385,6 +5479,16 @@ type ChargeFailedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// FailureReasonCode is defined by the public API.
+	FailureReasonCode *string `json:"failure_reason_code"`
 }
 
 // UnmarshalJSON validates and reads the public ChargeFailedWebhookEventData response.
@@ -5415,6 +5519,34 @@ type ChargeFullyRefundedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// StatementID Lançamento do movimento de devolução confirmado que provocou a mudança de estado da cobrança.
+	StatementID *string `json:"statement_id"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// RefundAmountCents Valor em centavos do movimento de devolução que provocou a mudança da cobrança.
+	RefundAmountCents *int64 `json:"refund_amount_cents"`
+	// RefundOrigin Origem do movimento confirmado, estorno Pix solicitado ou débito de devolução MED.
+	RefundOrigin *string `json:"refund_origin"`
+	// RefundID Identificador do estorno Pix que provocou a mudança de estado da cobrança.
+	RefundID *string `json:"refund_id"`
+	// DisputeID Identificador do caso MED cujo débito provocou a mudança de estado da cobrança.
+	DisputeID *string `json:"dispute_id"`
+	// FeeRefundCents Campo histórico. Valor em centavos da tarifa estornada em uma devolução integral registrada anteriormente.
+	FeeRefundCents *int64 `json:"fee_refund_cents"`
+	// FeeRefundStatementID Campo histórico. Identificador público do crédito de estorno da tarifa.
+	FeeRefundStatementID *string `json:"fee_refund_statement_id"`
+	// RefundedAmountCents is defined by the public API.
+	RefundedAmountCents *int64 `json:"refunded_amount_cents"`
+	// RemainingAmountCents is defined by the public API.
+	RemainingAmountCents *int64 `json:"remaining_amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public ChargeFullyRefundedWebhookEventData response.
@@ -5443,14 +5575,36 @@ type ChargePaidWebhookEventData struct {
 	Object string `json:"object"`
 	// ID is defined by the public API.
 	ID string `json:"id"`
-	// PaymentMethod is defined by the public API.
+	// PaymentMethod Meio de pagamento confirmado. Pode ser nulo em simulações Sandbox sem meio definido.
 	PaymentMethod *string `json:"payment_method"`
 	// StatementID is defined by the public API.
 	StatementID *string `json:"statement_id"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
 	// PaidAmountCents is defined by the public API.
 	PaidAmountCents *int64 `json:"paid_amount_cents"`
+	// FeeCents Tarifa de processamento apurada na primeira liquidação da cobrança, em centavos. Pode ser zero.
+	FeeCents *int64 `json:"fee_cents"`
+	// NetAmountCents Valor pago menos a tarifa de processamento apurada, em centavos.
+	NetAmountCents *int64 `json:"net_amount_cents"`
+	// FeeStatementID Identificador público do lançamento da tarifa de processamento.
+	FeeStatementID *string `json:"fee_statement_id"`
+	// PaymentLinkID is defined by the public API.
+	PaymentLinkID *string `json:"payment_link_id"`
+	// EndToEndID Identificador bancário do Pix confirmado e vinculado à cobrança em produção.
+	EndToEndID *string `json:"end_to_end_id"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// CustomerID Identificador público do cliente vinculado à cobrança no momento da confirmação do pagamento.
+	CustomerID *string `json:"customer_id"`
+	// EffectiveAt is defined by the public API.
+	EffectiveAt *int64 `json:"effective_at"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public ChargePaidWebhookEventData response.
@@ -5481,6 +5635,30 @@ type ChargePartiallyRefundedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// StatementID Lançamento do movimento de devolução confirmado que provocou a mudança de estado da cobrança.
+	StatementID *string `json:"statement_id"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// RefundAmountCents Valor em centavos do movimento de devolução que provocou a mudança da cobrança.
+	RefundAmountCents *int64 `json:"refund_amount_cents"`
+	// RefundOrigin Origem do movimento confirmado, estorno Pix solicitado ou débito de devolução MED.
+	RefundOrigin *string `json:"refund_origin"`
+	// RefundID Identificador do estorno Pix que provocou a mudança de estado da cobrança.
+	RefundID *string `json:"refund_id"`
+	// DisputeID Identificador do caso MED cujo débito provocou a mudança de estado da cobrança.
+	DisputeID *string `json:"dispute_id"`
+	// RefundedAmountCents is defined by the public API.
+	RefundedAmountCents *int64 `json:"refunded_amount_cents"`
+	// RemainingAmountCents is defined by the public API.
+	RemainingAmountCents *int64 `json:"remaining_amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public ChargePartiallyRefundedWebhookEventData response.
@@ -5511,6 +5689,18 @@ type ChargePaymentInstructionsAvailableWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// PaymentLinkID Identificador público do link vinculado à tentativa de emissão, quando confirmado.
+	PaymentLinkID *string `json:"payment_link_id"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// PixExpiresAt Vencimento do Pix emitido, em segundos Unix UTC.
+	PixExpiresAt *int64 `json:"pix_expires_at"`
 }
 
 // UnmarshalJSON validates and reads the public ChargePaymentInstructionsAvailableWebhookEventData response.
@@ -5541,6 +5731,12 @@ type ChargePaymentInstructionsFailedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod string `json:"payment_method"`
+	// PaymentLinkID Identificador público do link vinculado à tentativa de emissão, quando confirmado.
+	PaymentLinkID *string `json:"payment_link_id"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// FailureReasonCode is defined by the public API.
+	FailureReasonCode *string `json:"failure_reason_code"`
 }
 
 // UnmarshalJSON validates and reads the public ChargePaymentInstructionsFailedWebhookEventData response.
@@ -5571,6 +5767,14 @@ type ChargeUpdatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// IntegrationReferenceCleared Indica que a edição retirou a referência de integração antes publicada.
+	IntegrationReferenceCleared *bool `json:"integration_reference_cleared"`
+	// DueDate is defined by the public API.
+	DueDate *int64 `json:"due_date"`
+	// ChangedFields is defined by the public API.
+	ChangedFields *[]string `json:"changed_fields"`
 }
 
 // UnmarshalJSON validates and reads the public ChargeUpdatedWebhookEventData response.
@@ -5601,6 +5805,8 @@ type CustomerCreatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
 }
 
 // UnmarshalJSON validates and reads the public CustomerCreatedWebhookEventData response.
@@ -5631,6 +5837,8 @@ type CustomerDeletedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
 }
 
 // UnmarshalJSON validates and reads the public CustomerDeletedWebhookEventData response.
@@ -5661,6 +5869,12 @@ type CustomerUpdatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// IntegrationReference is defined by the public API.
+	IntegrationReference *string `json:"integration_reference"`
+	// IntegrationReferenceCleared Indica que a edição retirou a referência de integração antes publicada.
+	IntegrationReferenceCleared *bool `json:"integration_reference_cleared"`
+	// ChangedFields is defined by the public API.
+	ChangedFields *[]string `json:"changed_fields"`
 }
 
 // UnmarshalJSON validates and reads the public CustomerUpdatedWebhookEventData response.
@@ -5693,6 +5907,24 @@ type DisputeClosedWebhookEventData struct {
 	PaymentMethod *string `json:"payment_method"`
 	// ChargeID is defined by the public API.
 	ChargeID *string `json:"charge_id"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// OriginalEndToEndID Identificador bancário do Pix original validado e vinculado à cobrança contestada em produção.
+	OriginalEndToEndID *string `json:"original_end_to_end_id"`
+	// Status is defined by the public API.
+	Status *string `json:"status"`
+	// Outcome is defined by the public API.
+	Outcome *string `json:"outcome"`
+	// ActionDueAt is defined by the public API.
+	ActionDueAt *int64 `json:"action_due_at"`
+	// ReasonCode is defined by the public API.
+	ReasonCode *int64 `json:"reason_code"`
+	// InfractionResult is defined by the public API.
+	InfractionResult *string `json:"infraction_result"`
+	// RefundRejectionReasonCode Motivo público da devolução rejeitada por saldo insuficiente confirmado pelo provedor.
+	RefundRejectionReasonCode *string `json:"refund_rejection_reason_code"`
 }
 
 // UnmarshalJSON validates and reads the public DisputeClosedWebhookEventData response.
@@ -5727,10 +5959,26 @@ type DisputeFundsDebitedWebhookEventData struct {
 	ChargeID *string `json:"charge_id"`
 	// StatementID is defined by the public API.
 	StatementID *string `json:"statement_id"`
+	// RefundEndToEndID Identificador bancário da devolução Pix que gerou o débito MED em produção.
+	RefundEndToEndID *string `json:"refund_end_to_end_id"`
+	// OriginalEndToEndID Identificador bancário do Pix original vinculado à devolução confirmada.
+	OriginalEndToEndID *string `json:"original_end_to_end_id"`
 	// DebitedAmountCents is defined by the public API.
 	DebitedAmountCents *int64 `json:"debited_amount_cents"`
+	// RefundedAmountCents is defined by the public API.
+	RefundedAmountCents *int64 `json:"refunded_amount_cents"`
+	// RemainingAmountCents is defined by the public API.
+	RemainingAmountCents *int64 `json:"remaining_amount_cents"`
+	// BlockedDeltaCents is defined by the public API.
+	BlockedDeltaCents *int64 `json:"blocked_delta_cents"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// ChargeIntegrationReference Referência de integração da cobrança vinculada no momento da devolução.
+	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// HoldStatementID Identificador do lançamento do bloqueio original, quando o vínculo estiver comprovado.
+	HoldStatementID *string `json:"hold_statement_id"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public DisputeFundsDebitedWebhookEventData response.
@@ -5763,6 +6011,24 @@ type DisputeOpenedWebhookEventData struct {
 	PaymentMethod *string `json:"payment_method"`
 	// ChargeID is defined by the public API.
 	ChargeID *string `json:"charge_id"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// OriginalEndToEndID Identificador bancário do Pix original validado e vinculado à cobrança contestada em produção.
+	OriginalEndToEndID *string `json:"original_end_to_end_id"`
+	// Status is defined by the public API.
+	Status *string `json:"status"`
+	// Outcome is defined by the public API.
+	Outcome *string `json:"outcome"`
+	// ActionDueAt is defined by the public API.
+	ActionDueAt *int64 `json:"action_due_at"`
+	// ReasonCode is defined by the public API.
+	ReasonCode *int64 `json:"reason_code"`
+	// AnalysisDeadlineAt Prazo registrado para a análise do MED, em segundos Unix UTC.
+	AnalysisDeadlineAt *int64 `json:"analysis_deadline_at"`
+	// RefundRequestDeadlineAt Prazo registrado para solicitar a devolução no MED, em segundos Unix UTC.
+	RefundRequestDeadlineAt *int64 `json:"refund_request_deadline_at"`
 }
 
 // UnmarshalJSON validates and reads the public DisputeOpenedWebhookEventData response.
@@ -5795,6 +6061,30 @@ type DisputeUpdatedWebhookEventData struct {
 	PaymentMethod *string `json:"payment_method"`
 	// ChargeID is defined by the public API.
 	ChargeID *string `json:"charge_id"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// ChangedFields is defined by the public API.
+	ChangedFields *[]string `json:"changed_fields"`
+	// OriginalEndToEndID Identificador bancário do Pix original validado e vinculado à cobrança contestada em produção.
+	OriginalEndToEndID *string `json:"original_end_to_end_id"`
+	// Status is defined by the public API.
+	Status *string `json:"status"`
+	// Outcome is defined by the public API.
+	Outcome *string `json:"outcome"`
+	// ActionDueAt is defined by the public API.
+	ActionDueAt *int64 `json:"action_due_at"`
+	// ReasonCode is defined by the public API.
+	ReasonCode *int64 `json:"reason_code"`
+	// AnalysisDeadlineAt Prazo registrado para a análise do MED, em segundos Unix UTC.
+	AnalysisDeadlineAt *int64 `json:"analysis_deadline_at"`
+	// RefundRequestDeadlineAt Prazo registrado para solicitar a devolução no MED, em segundos Unix UTC.
+	RefundRequestDeadlineAt *int64 `json:"refund_request_deadline_at"`
+	// InfractionResult is defined by the public API.
+	InfractionResult *string `json:"infraction_result"`
+	// RefundRejectionReasonCode Motivo público da devolução rejeitada por saldo insuficiente confirmado pelo provedor.
+	RefundRejectionReasonCode *string `json:"refund_rejection_reason_code"`
 }
 
 // UnmarshalJSON validates and reads the public DisputeUpdatedWebhookEventData response.
@@ -5825,6 +6115,12 @@ type PaymentLinkCreatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// ChargeID is defined by the public API.
+	ChargeID *string `json:"charge_id"`
+	// IsActive is defined by the public API.
+	IsActive *bool `json:"is_active"`
+	// PaymentMethodTypes Meios de pagamento explicitamente configurados para o link no momento da criação.
+	PaymentMethodTypes *[]int64 `json:"payment_method_types"`
 }
 
 // UnmarshalJSON validates and reads the public PaymentLinkCreatedWebhookEventData response.
@@ -5855,6 +6151,16 @@ type PaymentLinkUpdatedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// ChargeID is defined by the public API.
+	ChargeID *string `json:"charge_id"`
+	// ChangedFields is defined by the public API.
+	ChangedFields *[]string `json:"changed_fields"`
+	// IsActive is defined by the public API.
+	IsActive *bool `json:"is_active"`
+	// PaymentMethodTypes Meios configurados no link após a edição. Null indica que o link voltou a usar a configuração herdada.
+	PaymentMethodTypes *[]int64 `json:"payment_method_types"`
+	// PreviousIsActive is defined by the public API.
+	PreviousIsActive *bool `json:"previous_is_active"`
 }
 
 // UnmarshalJSON validates and reads the public PaymentLinkUpdatedWebhookEventData response.
@@ -5885,6 +6191,18 @@ type PixRefundReceivedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// RefundEndToEndID Identificador bancário da devolução Pix creditada na conta em produção.
+	RefundEndToEndID *string `json:"refund_end_to_end_id"`
+	// OriginalEndToEndID Identificador bancário do Pix original vinculado à devolução recebida.
+	OriginalEndToEndID *string `json:"original_end_to_end_id"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
+	// StatementType is defined by the public API.
+	StatementType *int64 `json:"statement_type"`
 }
 
 // UnmarshalJSON validates and reads the public PixRefundReceivedWebhookEventData response.
@@ -5921,6 +6239,8 @@ type RefundAcceptedWebhookEventData struct {
 	AmountCents *int64 `json:"amount_cents"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
+	ChargeIntegrationReference *string `json:"charge_integration_reference"`
 }
 
 // UnmarshalJSON validates and reads the public RefundAcceptedWebhookEventData response.
@@ -5957,8 +6277,20 @@ type RefundCompletedWebhookEventData struct {
 	StatementID *string `json:"statement_id"`
 	// AmountCents is defined by the public API.
 	AmountCents *int64 `json:"amount_cents"`
+	// RefundEndToEndID Identificador bancário da devolução Pix concluída em produção.
+	RefundEndToEndID *string `json:"refund_end_to_end_id"`
+	// OriginalEndToEndID Identificador bancário do Pix original vinculado à devolução confirmada.
+	OriginalEndToEndID *string `json:"original_end_to_end_id"`
+	// RefundedAmountCents is defined by the public API.
+	RefundedAmountCents *int64 `json:"refunded_amount_cents"`
+	// RemainingAmountCents is defined by the public API.
+	RemainingAmountCents *int64 `json:"remaining_amount_cents"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
+	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public RefundCompletedWebhookEventData response.
@@ -5995,6 +6327,8 @@ type RefundFailedWebhookEventData struct {
 	AmountCents *int64 `json:"amount_cents"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
+	ChargeIntegrationReference *string `json:"charge_integration_reference"`
 	// FailureReasonCode is defined by the public API.
 	FailureReasonCode *string `json:"failure_reason_code"`
 }
@@ -6033,6 +6367,10 @@ type RefundReconciliationRequiredWebhookEventData struct {
 	AmountCents *int64 `json:"amount_cents"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
+	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// DispatchedAt Instante em que a Raims registrou a tentativa de envio do estorno, em segundos Unix UTC.
+	DispatchedAt *int64 `json:"dispatched_at"`
 }
 
 // UnmarshalJSON validates and reads the public RefundReconciliationRequiredWebhookEventData response.
@@ -6069,6 +6407,8 @@ type RefundRequestedWebhookEventData struct {
 	AmountCents *int64 `json:"amount_cents"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
+	ChargeIntegrationReference *string `json:"charge_integration_reference"`
 }
 
 // UnmarshalJSON validates and reads the public RefundRequestedWebhookEventData response.
@@ -6097,18 +6437,38 @@ type StatementCreatedWebhookEventData struct {
 	Object string `json:"object"`
 	// ID is defined by the public API.
 	ID string `json:"id"`
-	// PaymentMethod is defined by the public API.
+	// PaymentMethod Meio confirmado do crédito de cobrança ou Pix confirmado em um saque, devolução ou MED.
 	PaymentMethod *string `json:"payment_method"`
 	// AmountCents is defined by the public API.
 	AmountCents *int64 `json:"amount_cents"`
+	// RefundEndToEndID Identificador bancário da devolução Pix confirmada que originou o lançamento em produção.
+	RefundEndToEndID *string `json:"refund_end_to_end_id"`
+	// OriginalEndToEndID Identificador bancário do Pix original vinculado à devolução confirmada.
+	OriginalEndToEndID *string `json:"original_end_to_end_id"`
 	// Currency is defined by the public API.
 	Currency *string `json:"currency"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt int64 `json:"financial_at"`
 	// StatementType is defined by the public API.
 	StatementType *int64 `json:"statement_type"`
+	// CreditOrigin Origem confirmada do crédito bancário avulso em produção, quando disponível.
+	CreditOrigin *string `json:"credit_origin"`
 	// ReferenceType is defined by the public API.
 	ReferenceType *int64 `json:"reference_type"`
 	// ReferenceID is defined by the public API.
 	ReferenceID *string `json:"reference_id"`
+	// RefundID is defined by the public API.
+	RefundID *string `json:"refund_id"`
+	// DisputeID is defined by the public API.
+	DisputeID *string `json:"dispute_id"`
+	// EndToEndID Identificador bancário do recebimento ou saque Pix confirmado em produção.
+	EndToEndID *string `json:"end_to_end_id"`
+	// HoldStatementID Identificador do bloqueio original vinculado à liberação ou ao débito MED.
+	HoldStatementID *string `json:"hold_statement_id"`
+	// BlockedDeltaCents Redução confirmada do saldo bloqueado pelo débito MED, em centavos.
+	BlockedDeltaCents *int64 `json:"blocked_delta_cents"`
+	// OriginalFeeStatementID Campo histórico. Identificador do débito original da tarifa quando o lançamento registra seu estorno em produção.
+	OriginalFeeStatementID *string `json:"original_fee_statement_id"`
 }
 
 // UnmarshalJSON validates and reads the public StatementCreatedWebhookEventData response.
@@ -6139,6 +6499,14 @@ type TedReceivedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// AmountCents is defined by the public API.
+	AmountCents *int64 `json:"amount_cents"`
+	// Currency is defined by the public API.
+	Currency *string `json:"currency"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
+	// StatementType is defined by the public API.
+	StatementType *int64 `json:"statement_type"`
 }
 
 // UnmarshalJSON validates and reads the public TedReceivedWebhookEventData response.
@@ -6197,6 +6565,20 @@ type WithdrawalAcceptedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// GrossAmountCents is defined by the public API.
+	GrossAmountCents int64 `json:"gross_amount_cents"`
+	// FeeCents is defined by the public API.
+	FeeCents int64 `json:"fee_cents"`
+	// NetAmountCents is defined by the public API.
+	NetAmountCents int64 `json:"net_amount_cents"`
+	// Currency is defined by the public API.
+	Currency string `json:"currency"`
+	// DestinationID Identificador público do destino reservado para aquele saque, quando disponível.
+	DestinationID *string `json:"destination_id"`
+	// Automatic Indica se o saque foi iniciado pelo agendamento automático da Raims.
+	Automatic *bool `json:"automatic"`
+	// RequestedAt Instante em que a solicitação original do saque foi registrada, em segundos Unix UTC.
+	RequestedAt *int64 `json:"requested_at"`
 }
 
 // UnmarshalJSON validates and reads the public WithdrawalAcceptedWebhookEventData response.
@@ -6227,6 +6609,16 @@ type WithdrawalAutomaticSettingsChangedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// ChangedFields is defined by the public API.
+	ChangedFields *[]string `json:"changed_fields"`
+	// Enabled is defined by the public API.
+	Enabled *bool `json:"enabled"`
+	// ChangeReason Motivo confirmado da desativação do saque automático por mudança no destino Pix padrão.
+	ChangeReason *string `json:"change_reason"`
+	// MinimumAmountCents Novo saldo mínimo para tentar o saque, em centavos, quando esse valor muda.
+	MinimumAmountCents *int64 `json:"minimum_amount_cents"`
+	// Time Novo horário diário no formato HH:mm, pelo fuso de São Paulo, quando esse horário muda.
+	Time *string `json:"time"`
 }
 
 // UnmarshalJSON validates and reads the public WithdrawalAutomaticSettingsChangedWebhookEventData response.
@@ -6257,6 +6649,30 @@ type WithdrawalCompletedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// StatementID is defined by the public API.
+	StatementID *string `json:"statement_id"`
+	// EndToEndID Identificador bancário da transferência Pix do saque concluído em produção.
+	EndToEndID *string `json:"end_to_end_id"`
+	// GrossAmountCents is defined by the public API.
+	GrossAmountCents int64 `json:"gross_amount_cents"`
+	// FeeCents is defined by the public API.
+	FeeCents int64 `json:"fee_cents"`
+	// NetAmountCents is defined by the public API.
+	NetAmountCents int64 `json:"net_amount_cents"`
+	// Currency is defined by the public API.
+	Currency string `json:"currency"`
+	// DestinationID Identificador público do destino reservado para aquele saque, quando disponível.
+	DestinationID *string `json:"destination_id"`
+	// Automatic Indica se o saque foi iniciado pelo agendamento automático da Raims.
+	Automatic *bool `json:"automatic"`
+	// RequestedAt Instante em que a solicitação original do saque foi registrada, em segundos Unix UTC.
+	RequestedAt *int64 `json:"requested_at"`
+	// AcceptedAt Instante em que a Raims registrou o aceite do saque, em segundos Unix UTC.
+	AcceptedAt *int64 `json:"accepted_at"`
+	// EffectiveAt is defined by the public API.
+	EffectiveAt *int64 `json:"effective_at"`
+	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
+	FinancialAt *int64 `json:"financial_at"`
 }
 
 // UnmarshalJSON validates and reads the public WithdrawalCompletedWebhookEventData response.
@@ -6287,6 +6703,12 @@ type WithdrawalDestinationChangedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// DestinationID is defined by the public API.
+	DestinationID *string `json:"destination_id"`
+	// PreviousDestinationID is defined by the public API.
+	PreviousDestinationID *string `json:"previous_destination_id"`
+	// ChangeReason Motivo confirmado da mudança do destino padrão de saque.
+	ChangeReason *string `json:"change_reason"`
 }
 
 // UnmarshalJSON validates and reads the public WithdrawalDestinationChangedWebhookEventData response.
@@ -6317,6 +6739,24 @@ type WithdrawalFailedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// GrossAmountCents is defined by the public API.
+	GrossAmountCents int64 `json:"gross_amount_cents"`
+	// FeeCents is defined by the public API.
+	FeeCents int64 `json:"fee_cents"`
+	// NetAmountCents is defined by the public API.
+	NetAmountCents int64 `json:"net_amount_cents"`
+	// Currency is defined by the public API.
+	Currency string `json:"currency"`
+	// DestinationID Identificador público do destino reservado para aquele saque, quando disponível.
+	DestinationID *string `json:"destination_id"`
+	// Automatic Indica se o saque foi iniciado pelo agendamento automático da Raims.
+	Automatic *bool `json:"automatic"`
+	// FailureReasonCode is defined by the public API.
+	FailureReasonCode *string `json:"failure_reason_code"`
+	// RequestedAt Instante em que a solicitação original do saque foi registrada, em segundos Unix UTC.
+	RequestedAt *int64 `json:"requested_at"`
+	// AcceptedAt Instante em que a Raims registrou o aceite do saque, em segundos Unix UTC.
+	AcceptedAt *int64 `json:"accepted_at"`
 }
 
 // UnmarshalJSON validates and reads the public WithdrawalFailedWebhookEventData response.
@@ -6347,6 +6787,18 @@ type WithdrawalRequestedWebhookEventData struct {
 	ID string `json:"id"`
 	// PaymentMethod is defined by the public API.
 	PaymentMethod *string `json:"payment_method"`
+	// GrossAmountCents is defined by the public API.
+	GrossAmountCents int64 `json:"gross_amount_cents"`
+	// FeeCents is defined by the public API.
+	FeeCents int64 `json:"fee_cents"`
+	// NetAmountCents is defined by the public API.
+	NetAmountCents int64 `json:"net_amount_cents"`
+	// Currency is defined by the public API.
+	Currency string `json:"currency"`
+	// DestinationID Identificador público do destino reservado para aquele saque, quando disponível.
+	DestinationID *string `json:"destination_id"`
+	// Automatic Indica se o saque foi iniciado pelo agendamento automático da Raims.
+	Automatic *bool `json:"automatic"`
 }
 
 // UnmarshalJSON validates and reads the public WithdrawalRequestedWebhookEventData response.

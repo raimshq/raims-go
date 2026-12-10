@@ -324,6 +324,11 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "Status",
+          "type": "*string",
+          "tag": "json:\"status\""
         }
       ]
     },
@@ -356,6 +361,16 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "AccountRestoredWebhookEventDataStatusActive": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"active\""
+    },
+    "AccountRestoredWebhookEventDataStatusLimited": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"limited\""
     },
     "AccountsService": {
       "kind": "type",
@@ -628,6 +643,31 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "StatementID",
+          "type": "*string",
+          "tag": "json:\"statement_id\""
+        },
+        {
+          "name": "BlockedDeltaCents",
+          "type": "*int64",
+          "tag": "json:\"blocked_delta_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "HoldOrigin",
+          "type": "*string",
+          "tag": "json:\"hold_origin\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -732,6 +772,41 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "StatementID",
+          "type": "*string",
+          "tag": "json:\"statement_id\""
+        },
+        {
+          "name": "BlockedDeltaCents",
+          "type": "*int64",
+          "tag": "json:\"blocked_delta_cents\""
+        },
+        {
+          "name": "ConsumedAmountCents",
+          "type": "*int64",
+          "tag": "json:\"consumed_amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "HoldOrigin",
+          "type": "*string",
+          "tag": "json:\"hold_origin\""
+        },
+        {
+          "name": "HoldStatementID",
+          "type": "*string",
+          "tag": "json:\"hold_statement_id\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -850,6 +925,31 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "ProviderUpdatedAt",
+          "type": "*int64",
+          "tag": "json:\"provider_updated_at\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
         }
       ]
     },
@@ -971,14 +1071,39 @@
           "tag": "json:\"statement_id\""
         },
         {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
           "name": "CreditDeltaCents",
           "type": "*int64",
           "tag": "json:\"credit_delta_cents\""
         },
         {
+          "name": "ConfirmedAmountCents",
+          "type": "*int64",
+          "tag": "json:\"confirmed_amount_cents\""
+        },
+        {
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -1083,6 +1208,41 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "ObservedAmountCents",
+          "type": "*int64",
+          "tag": "json:\"observed_amount_cents\""
+        },
+        {
+          "name": "RemainingAmountCents",
+          "type": "*int64",
+          "tag": "json:\"remaining_amount_cents\""
+        },
+        {
+          "name": "ProviderUpdatedAt",
+          "type": "*int64",
+          "tag": "json:\"provider_updated_at\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
         }
       ]
     },
@@ -1410,6 +1570,36 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "FailureReasonCode",
+          "type": "*string",
+          "tag": "json:\"failure_reason_code\""
+        },
+        {
+          "name": "CancellationReason",
+          "type": "*string",
+          "tag": "json:\"cancellation_reason\""
         }
       ]
     },
@@ -1422,6 +1612,16 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*ChargeCanceledWebhookEventData"
+    },
+    "ChargeCanceledWebhookEventDataCancellationReasonBOLETOWRITTENOFF": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"BOLETO_WRITTEN_OFF\""
+    },
+    "ChargeCanceledWebhookEventDataCancellationReasonMERCHANTREQUESTED": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"MERCHANT_REQUESTED\""
     },
     "ChargeCanceledWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -1626,6 +1826,41 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "PaymentLinkID",
+          "type": "*string",
+          "tag": "json:\"payment_link_id\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "CustomerID",
+          "type": "*string",
+          "tag": "json:\"customer_id\""
+        },
+        {
+          "name": "PaymentMethodTypes",
+          "type": "*[]int64",
+          "tag": "json:\"payment_method_types\""
         }
       ]
     },
@@ -1658,6 +1893,16 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "ChargeCreatedWebhookEventDataPaymentMethodTypesItemBoleto": {
+      "kind": "const",
+      "type": "int64",
+      "value": "2"
+    },
+    "ChargeCreatedWebhookEventDataPaymentMethodTypesItemPix": {
+      "kind": "const",
+      "type": "int64",
+      "value": "1"
     },
     "ChargeCreatedWebhookEventEnvironmentProduction": {
       "kind": "const",
@@ -1740,6 +1985,26 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
         }
       ]
     },
@@ -1854,6 +2119,31 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "FailureReasonCode",
+          "type": "*string",
+          "tag": "json:\"failure_reason_code\""
         }
       ]
     },
@@ -1968,6 +2258,76 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "StatementID",
+          "type": "*string",
+          "tag": "json:\"statement_id\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "RefundAmountCents",
+          "type": "*int64",
+          "tag": "json:\"refund_amount_cents\""
+        },
+        {
+          "name": "RefundOrigin",
+          "type": "*string",
+          "tag": "json:\"refund_origin\""
+        },
+        {
+          "name": "RefundID",
+          "type": "*string",
+          "tag": "json:\"refund_id\""
+        },
+        {
+          "name": "DisputeID",
+          "type": "*string",
+          "tag": "json:\"dispute_id\""
+        },
+        {
+          "name": "FeeRefundCents",
+          "type": "*int64",
+          "tag": "json:\"fee_refund_cents\""
+        },
+        {
+          "name": "FeeRefundStatementID",
+          "type": "*string",
+          "tag": "json:\"fee_refund_statement_id\""
+        },
+        {
+          "name": "RefundedAmountCents",
+          "type": "*int64",
+          "tag": "json:\"refunded_amount_cents\""
+        },
+        {
+          "name": "RemainingAmountCents",
+          "type": "*int64",
+          "tag": "json:\"remaining_amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -2000,6 +2360,16 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "ChargeFullyRefundedWebhookEventDataRefundOriginMed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"med\""
+    },
+    "ChargeFullyRefundedWebhookEventDataRefundOriginPixRefund": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"pix_refund\""
     },
     "ChargeFullyRefundedWebhookEventEnvironmentProduction": {
       "kind": "const",
@@ -2280,14 +2650,69 @@
           "tag": "json:\"statement_id\""
         },
         {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
           "name": "PaidAmountCents",
           "type": "*int64",
           "tag": "json:\"paid_amount_cents\""
         },
         {
+          "name": "FeeCents",
+          "type": "*int64",
+          "tag": "json:\"fee_cents\""
+        },
+        {
+          "name": "NetAmountCents",
+          "type": "*int64",
+          "tag": "json:\"net_amount_cents\""
+        },
+        {
+          "name": "FeeStatementID",
+          "type": "*string",
+          "tag": "json:\"fee_statement_id\""
+        },
+        {
+          "name": "PaymentLinkID",
+          "type": "*string",
+          "tag": "json:\"payment_link_id\""
+        },
+        {
+          "name": "EndToEndID",
+          "type": "*string",
+          "tag": "json:\"end_to_end_id\""
+        },
+        {
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "CustomerID",
+          "type": "*string",
+          "tag": "json:\"customer_id\""
+        },
+        {
+          "name": "EffectiveAt",
+          "type": "*int64",
+          "tag": "json:\"effective_at\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -2402,6 +2827,66 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "StatementID",
+          "type": "*string",
+          "tag": "json:\"statement_id\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "RefundAmountCents",
+          "type": "*int64",
+          "tag": "json:\"refund_amount_cents\""
+        },
+        {
+          "name": "RefundOrigin",
+          "type": "*string",
+          "tag": "json:\"refund_origin\""
+        },
+        {
+          "name": "RefundID",
+          "type": "*string",
+          "tag": "json:\"refund_id\""
+        },
+        {
+          "name": "DisputeID",
+          "type": "*string",
+          "tag": "json:\"dispute_id\""
+        },
+        {
+          "name": "RefundedAmountCents",
+          "type": "*int64",
+          "tag": "json:\"refunded_amount_cents\""
+        },
+        {
+          "name": "RemainingAmountCents",
+          "type": "*int64",
+          "tag": "json:\"remaining_amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -2434,6 +2919,16 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "ChargePartiallyRefundedWebhookEventDataRefundOriginMed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"med\""
+    },
+    "ChargePartiallyRefundedWebhookEventDataRefundOriginPixRefund": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"pix_refund\""
     },
     "ChargePartiallyRefundedWebhookEventEnvironmentProduction": {
       "kind": "const",
@@ -2633,6 +3128,36 @@
           "name": "PaymentMethod",
           "type": "string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "PaymentLinkID",
+          "type": "*string",
+          "tag": "json:\"payment_link_id\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "PixExpiresAt",
+          "type": "*int64",
+          "tag": "json:\"pix_expires_at\""
         }
       ]
     },
@@ -2747,6 +3272,21 @@
           "name": "PaymentMethod",
           "type": "string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "PaymentLinkID",
+          "type": "*string",
+          "tag": "json:\"payment_link_id\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "FailureReasonCode",
+          "type": "*string",
+          "tag": "json:\"failure_reason_code\""
         }
       ]
     },
@@ -3291,6 +3831,26 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "IntegrationReferenceCleared",
+          "type": "*bool",
+          "tag": "json:\"integration_reference_cleared\""
+        },
+        {
+          "name": "DueDate",
+          "type": "*int64",
+          "tag": "json:\"due_date\""
+        },
+        {
+          "name": "ChangedFields",
+          "type": "*[]string",
+          "tag": "json:\"changed_fields\""
         }
       ]
     },
@@ -3303,6 +3863,26 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*ChargeUpdatedWebhookEventData"
+    },
+    "ChargeUpdatedWebhookEventDataChangedFieldsItemDescription": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"description\""
+    },
+    "ChargeUpdatedWebhookEventDataChangedFieldsItemExternalReference": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"external_reference\""
+    },
+    "ChargeUpdatedWebhookEventDataChangedFieldsItemMetadata": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"metadata\""
+    },
+    "ChargeUpdatedWebhookEventDataChangedFieldsItemTitle": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"title\""
     },
     "ChargeUpdatedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -4442,6 +5022,11 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
         }
       ]
     },
@@ -4588,6 +5173,11 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
         }
       ]
     },
@@ -4923,6 +5513,21 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "IntegrationReference",
+          "type": "*string",
+          "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "IntegrationReferenceCleared",
+          "type": "*bool",
+          "tag": "json:\"integration_reference_cleared\""
+        },
+        {
+          "name": "ChangedFields",
+          "type": "*[]string",
+          "tag": "json:\"changed_fields\""
         }
       ]
     },
@@ -4935,6 +5540,36 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*CustomerUpdatedWebhookEventData"
+    },
+    "CustomerUpdatedWebhookEventDataChangedFieldsItemAddress": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"address\""
+    },
+    "CustomerUpdatedWebhookEventDataChangedFieldsItemEmail": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"email\""
+    },
+    "CustomerUpdatedWebhookEventDataChangedFieldsItemExternalReference": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"external_reference\""
+    },
+    "CustomerUpdatedWebhookEventDataChangedFieldsItemFullName": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"full_name\""
+    },
+    "CustomerUpdatedWebhookEventDataChangedFieldsItemMetadata": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"metadata\""
+    },
+    "CustomerUpdatedWebhookEventDataChangedFieldsItemPhone": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"phone\""
     },
     "CustomerUpdatedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -5229,6 +5864,51 @@
           "name": "ChargeID",
           "type": "*string",
           "tag": "json:\"charge_id\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "OriginalEndToEndID",
+          "type": "*string",
+          "tag": "json:\"original_end_to_end_id\""
+        },
+        {
+          "name": "Status",
+          "type": "*string",
+          "tag": "json:\"status\""
+        },
+        {
+          "name": "Outcome",
+          "type": "*string",
+          "tag": "json:\"outcome\""
+        },
+        {
+          "name": "ActionDueAt",
+          "type": "*int64",
+          "tag": "json:\"action_due_at\""
+        },
+        {
+          "name": "ReasonCode",
+          "type": "*int64",
+          "tag": "json:\"reason_code\""
+        },
+        {
+          "name": "InfractionResult",
+          "type": "*string",
+          "tag": "json:\"infraction_result\""
+        },
+        {
+          "name": "RefundRejectionReasonCode",
+          "type": "*string",
+          "tag": "json:\"refund_rejection_reason_code\""
         }
       ]
     },
@@ -5241,6 +5921,31 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*DisputeClosedWebhookEventData"
+    },
+    "DisputeClosedWebhookEventDataInfractionResultAgreed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"agreed\""
+    },
+    "DisputeClosedWebhookEventDataInfractionResultDisagreed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"disagreed\""
+    },
+    "DisputeClosedWebhookEventDataOutcomePartiallyAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"partially_accepted\""
+    },
+    "DisputeClosedWebhookEventDataOutcomeRejected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"rejected\""
+    },
+    "DisputeClosedWebhookEventDataOutcomeTotallyAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"totally_accepted\""
     },
     "DisputeClosedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -5261,6 +5966,41 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "DisputeClosedWebhookEventDataStatusCancelled": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"cancelled\""
+    },
+    "DisputeClosedWebhookEventDataStatusClosed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"closed\""
+    },
+    "DisputeClosedWebhookEventDataStatusFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"failed\""
+    },
+    "DisputeClosedWebhookEventDataStatusInAnalysis": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"in_analysis\""
+    },
+    "DisputeClosedWebhookEventDataStatusOpen": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"open\""
+    },
+    "DisputeClosedWebhookEventDataStatusRefundInAnalysis": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund_in_analysis\""
+    },
+    "DisputeClosedWebhookEventDataStatusRejected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"rejected\""
     },
     "DisputeFundsDebitedWebhookEvent": {
       "kind": "type",
@@ -5345,14 +6085,54 @@
           "tag": "json:\"statement_id\""
         },
         {
+          "name": "RefundEndToEndID",
+          "type": "*string",
+          "tag": "json:\"refund_end_to_end_id\""
+        },
+        {
+          "name": "OriginalEndToEndID",
+          "type": "*string",
+          "tag": "json:\"original_end_to_end_id\""
+        },
+        {
           "name": "DebitedAmountCents",
           "type": "*int64",
           "tag": "json:\"debited_amount_cents\""
         },
         {
+          "name": "RefundedAmountCents",
+          "type": "*int64",
+          "tag": "json:\"refunded_amount_cents\""
+        },
+        {
+          "name": "RemainingAmountCents",
+          "type": "*int64",
+          "tag": "json:\"remaining_amount_cents\""
+        },
+        {
+          "name": "BlockedDeltaCents",
+          "type": "*int64",
+          "tag": "json:\"blocked_delta_cents\""
+        },
+        {
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "ChargeIntegrationReference",
+          "type": "*string",
+          "tag": "json:\"charge_integration_reference\""
+        },
+        {
+          "name": "HoldStatementID",
+          "type": "*string",
+          "tag": "json:\"hold_statement_id\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -5678,6 +6458,51 @@
           "name": "ChargeID",
           "type": "*string",
           "tag": "json:\"charge_id\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "OriginalEndToEndID",
+          "type": "*string",
+          "tag": "json:\"original_end_to_end_id\""
+        },
+        {
+          "name": "Status",
+          "type": "*string",
+          "tag": "json:\"status\""
+        },
+        {
+          "name": "Outcome",
+          "type": "*string",
+          "tag": "json:\"outcome\""
+        },
+        {
+          "name": "ActionDueAt",
+          "type": "*int64",
+          "tag": "json:\"action_due_at\""
+        },
+        {
+          "name": "ReasonCode",
+          "type": "*int64",
+          "tag": "json:\"reason_code\""
+        },
+        {
+          "name": "AnalysisDeadlineAt",
+          "type": "*int64",
+          "tag": "json:\"analysis_deadline_at\""
+        },
+        {
+          "name": "RefundRequestDeadlineAt",
+          "type": "*int64",
+          "tag": "json:\"refund_request_deadline_at\""
         }
       ]
     },
@@ -5690,6 +6515,21 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*DisputeOpenedWebhookEventData"
+    },
+    "DisputeOpenedWebhookEventDataOutcomePartiallyAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"partially_accepted\""
+    },
+    "DisputeOpenedWebhookEventDataOutcomeRejected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"rejected\""
+    },
+    "DisputeOpenedWebhookEventDataOutcomeTotallyAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"totally_accepted\""
     },
     "DisputeOpenedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -5710,6 +6550,41 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "DisputeOpenedWebhookEventDataStatusCancelled": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"cancelled\""
+    },
+    "DisputeOpenedWebhookEventDataStatusClosed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"closed\""
+    },
+    "DisputeOpenedWebhookEventDataStatusFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"failed\""
+    },
+    "DisputeOpenedWebhookEventDataStatusInAnalysis": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"in_analysis\""
+    },
+    "DisputeOpenedWebhookEventDataStatusOpen": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"open\""
+    },
+    "DisputeOpenedWebhookEventDataStatusRefundInAnalysis": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund_in_analysis\""
+    },
+    "DisputeOpenedWebhookEventDataStatusRejected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"rejected\""
     },
     "DisputeRefundResultPartiallyAccepted": {
       "kind": "const",
@@ -5837,6 +6712,66 @@
           "name": "ChargeID",
           "type": "*string",
           "tag": "json:\"charge_id\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "ChangedFields",
+          "type": "*[]string",
+          "tag": "json:\"changed_fields\""
+        },
+        {
+          "name": "OriginalEndToEndID",
+          "type": "*string",
+          "tag": "json:\"original_end_to_end_id\""
+        },
+        {
+          "name": "Status",
+          "type": "*string",
+          "tag": "json:\"status\""
+        },
+        {
+          "name": "Outcome",
+          "type": "*string",
+          "tag": "json:\"outcome\""
+        },
+        {
+          "name": "ActionDueAt",
+          "type": "*int64",
+          "tag": "json:\"action_due_at\""
+        },
+        {
+          "name": "ReasonCode",
+          "type": "*int64",
+          "tag": "json:\"reason_code\""
+        },
+        {
+          "name": "AnalysisDeadlineAt",
+          "type": "*int64",
+          "tag": "json:\"analysis_deadline_at\""
+        },
+        {
+          "name": "RefundRequestDeadlineAt",
+          "type": "*int64",
+          "tag": "json:\"refund_request_deadline_at\""
+        },
+        {
+          "name": "InfractionResult",
+          "type": "*string",
+          "tag": "json:\"infraction_result\""
+        },
+        {
+          "name": "RefundRejectionReasonCode",
+          "type": "*string",
+          "tag": "json:\"refund_rejection_reason_code\""
         }
       ]
     },
@@ -5849,6 +6784,81 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*DisputeUpdatedWebhookEventData"
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemActionDueAt": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"action_due_at\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemAnalysisDeadlineAt": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"analysis_deadline_at\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemChargeID": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"charge_id\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemInfractionResult": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"infraction_result\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemOriginalEndToEndID": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"original_end_to_end_id\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemOutcome": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"outcome\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemReasonCode": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"reason_code\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemRefundRejectionReasonCode": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund_rejection_reason_code\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemRefundRequestDeadlineAt": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund_request_deadline_at\""
+    },
+    "DisputeUpdatedWebhookEventDataChangedFieldsItemStatus": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"status\""
+    },
+    "DisputeUpdatedWebhookEventDataInfractionResultAgreed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"agreed\""
+    },
+    "DisputeUpdatedWebhookEventDataInfractionResultDisagreed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"disagreed\""
+    },
+    "DisputeUpdatedWebhookEventDataOutcomePartiallyAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"partially_accepted\""
+    },
+    "DisputeUpdatedWebhookEventDataOutcomeRejected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"rejected\""
+    },
+    "DisputeUpdatedWebhookEventDataOutcomeTotallyAccepted": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"totally_accepted\""
     },
     "DisputeUpdatedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -5869,6 +6879,41 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "DisputeUpdatedWebhookEventDataStatusCancelled": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"cancelled\""
+    },
+    "DisputeUpdatedWebhookEventDataStatusClosed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"closed\""
+    },
+    "DisputeUpdatedWebhookEventDataStatusFailed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"failed\""
+    },
+    "DisputeUpdatedWebhookEventDataStatusInAnalysis": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"in_analysis\""
+    },
+    "DisputeUpdatedWebhookEventDataStatusOpen": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"open\""
+    },
+    "DisputeUpdatedWebhookEventDataStatusRefundInAnalysis": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"refund_in_analysis\""
+    },
+    "DisputeUpdatedWebhookEventDataStatusRejected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"rejected\""
     },
     "DisputesService": {
       "kind": "type",
@@ -7321,6 +8366,21 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "ChargeID",
+          "type": "*string",
+          "tag": "json:\"charge_id\""
+        },
+        {
+          "name": "IsActive",
+          "type": "*bool",
+          "tag": "json:\"is_active\""
+        },
+        {
+          "name": "PaymentMethodTypes",
+          "type": "*[]int64",
+          "tag": "json:\"payment_method_types\""
         }
       ]
     },
@@ -7353,6 +8413,16 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "PaymentLinkCreatedWebhookEventDataPaymentMethodTypesItemBoleto": {
+      "kind": "const",
+      "type": "int64",
+      "value": "2"
+    },
+    "PaymentLinkCreatedWebhookEventDataPaymentMethodTypesItemPix": {
+      "kind": "const",
+      "type": "int64",
+      "value": "1"
     },
     "PaymentLinkCreatedWebhookEventEnvironmentProduction": {
       "kind": "const",
@@ -7750,6 +8820,31 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "ChargeID",
+          "type": "*string",
+          "tag": "json:\"charge_id\""
+        },
+        {
+          "name": "ChangedFields",
+          "type": "*[]string",
+          "tag": "json:\"changed_fields\""
+        },
+        {
+          "name": "IsActive",
+          "type": "*bool",
+          "tag": "json:\"is_active\""
+        },
+        {
+          "name": "PaymentMethodTypes",
+          "type": "*[]int64",
+          "tag": "json:\"payment_method_types\""
+        },
+        {
+          "name": "PreviousIsActive",
+          "type": "*bool",
+          "tag": "json:\"previous_is_active\""
         }
       ]
     },
@@ -7762,6 +8857,21 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*PaymentLinkUpdatedWebhookEventData"
+    },
+    "PaymentLinkUpdatedWebhookEventDataChangedFieldsItemIsActive": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"is_active\""
+    },
+    "PaymentLinkUpdatedWebhookEventDataChangedFieldsItemPaymentMethodTypes": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"payment_method_types\""
+    },
+    "PaymentLinkUpdatedWebhookEventDataChangedFieldsItemSettings": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"settings\""
     },
     "PaymentLinkUpdatedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -7782,6 +8892,16 @@
       "kind": "const",
       "type": "untyped string",
       "value": "\"pix\""
+    },
+    "PaymentLinkUpdatedWebhookEventDataPaymentMethodTypesItemBoleto": {
+      "kind": "const",
+      "type": "int64",
+      "value": "2"
+    },
+    "PaymentLinkUpdatedWebhookEventDataPaymentMethodTypesItemPix": {
+      "kind": "const",
+      "type": "int64",
+      "value": "1"
     },
     "PaymentLinkUpdatedWebhookEventEnvironmentProduction": {
       "kind": "const",
@@ -7970,6 +9090,36 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "RefundEndToEndID",
+          "type": "*string",
+          "tag": "json:\"refund_end_to_end_id\""
+        },
+        {
+          "name": "OriginalEndToEndID",
+          "type": "*string",
+          "tag": "json:\"original_end_to_end_id\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
+        },
+        {
+          "name": "StatementType",
+          "type": "*int64",
+          "tag": "json:\"statement_type\""
         }
       ]
     },
@@ -8212,6 +9362,11 @@
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "ChargeIntegrationReference",
+          "type": "*string",
+          "tag": "json:\"charge_integration_reference\""
         }
       ]
     },
@@ -8333,9 +9488,39 @@
           "tag": "json:\"amount_cents\""
         },
         {
+          "name": "RefundEndToEndID",
+          "type": "*string",
+          "tag": "json:\"refund_end_to_end_id\""
+        },
+        {
+          "name": "OriginalEndToEndID",
+          "type": "*string",
+          "tag": "json:\"original_end_to_end_id\""
+        },
+        {
+          "name": "RefundedAmountCents",
+          "type": "*int64",
+          "tag": "json:\"refunded_amount_cents\""
+        },
+        {
+          "name": "RemainingAmountCents",
+          "type": "*int64",
+          "tag": "json:\"remaining_amount_cents\""
+        },
+        {
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "ChargeIntegrationReference",
+          "type": "*string",
+          "tag": "json:\"charge_integration_reference\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -8517,6 +9702,11 @@
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "ChargeIntegrationReference",
+          "type": "*string",
+          "tag": "json:\"charge_integration_reference\""
         },
         {
           "name": "FailureReasonCode",
@@ -8822,6 +10012,16 @@
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "ChargeIntegrationReference",
+          "type": "*string",
+          "tag": "json:\"charge_integration_reference\""
+        },
+        {
+          "name": "DispatchedAt",
+          "type": "*int64",
+          "tag": "json:\"dispatched_at\""
         }
       ]
     },
@@ -8941,6 +10141,11 @@
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
+        },
+        {
+          "name": "ChargeIntegrationReference",
+          "type": "*string",
+          "tag": "json:\"charge_integration_reference\""
         }
       ]
     },
@@ -9539,14 +10744,34 @@
           "tag": "json:\"amount_cents\""
         },
         {
+          "name": "RefundEndToEndID",
+          "type": "*string",
+          "tag": "json:\"refund_end_to_end_id\""
+        },
+        {
+          "name": "OriginalEndToEndID",
+          "type": "*string",
+          "tag": "json:\"original_end_to_end_id\""
+        },
+        {
           "name": "Currency",
           "type": "*string",
           "tag": "json:\"currency\""
         },
         {
+          "name": "FinancialAt",
+          "type": "int64",
+          "tag": "json:\"financial_at\""
+        },
+        {
           "name": "StatementType",
           "type": "*int64",
           "tag": "json:\"statement_type\""
+        },
+        {
+          "name": "CreditOrigin",
+          "type": "*string",
+          "tag": "json:\"credit_origin\""
         },
         {
           "name": "ReferenceType",
@@ -9557,6 +10782,36 @@
           "name": "ReferenceID",
           "type": "*string",
           "tag": "json:\"reference_id\""
+        },
+        {
+          "name": "RefundID",
+          "type": "*string",
+          "tag": "json:\"refund_id\""
+        },
+        {
+          "name": "DisputeID",
+          "type": "*string",
+          "tag": "json:\"dispute_id\""
+        },
+        {
+          "name": "EndToEndID",
+          "type": "*string",
+          "tag": "json:\"end_to_end_id\""
+        },
+        {
+          "name": "HoldStatementID",
+          "type": "*string",
+          "tag": "json:\"hold_statement_id\""
+        },
+        {
+          "name": "BlockedDeltaCents",
+          "type": "*int64",
+          "tag": "json:\"blocked_delta_cents\""
+        },
+        {
+          "name": "OriginalFeeStatementID",
+          "type": "*string",
+          "tag": "json:\"original_fee_statement_id\""
         }
       ]
     },
@@ -9569,6 +10824,16 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*StatementCreatedWebhookEventData"
+    },
+    "StatementCreatedWebhookEventDataCreditOriginPixRefund": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"pix_refund\""
+    },
+    "StatementCreatedWebhookEventDataCreditOriginTed": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"ted\""
     },
     "StatementCreatedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -9854,6 +11119,26 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "AmountCents",
+          "type": "*int64",
+          "tag": "json:\"amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "*string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
+        },
+        {
+          "name": "StatementType",
+          "type": "*int64",
+          "tag": "json:\"statement_type\""
         }
       ]
     },
@@ -10329,7 +11614,7 @@
     "Version": {
       "kind": "const",
       "type": "untyped string",
-      "value": "\"0.3.0\""
+      "value": "\"0.4.0\""
     },
     "Webhook": {
       "kind": "type",
@@ -12113,6 +13398,41 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "GrossAmountCents",
+          "type": "int64",
+          "tag": "json:\"gross_amount_cents\""
+        },
+        {
+          "name": "FeeCents",
+          "type": "int64",
+          "tag": "json:\"fee_cents\""
+        },
+        {
+          "name": "NetAmountCents",
+          "type": "int64",
+          "tag": "json:\"net_amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "DestinationID",
+          "type": "*string",
+          "tag": "json:\"destination_id\""
+        },
+        {
+          "name": "Automatic",
+          "type": "*bool",
+          "tag": "json:\"automatic\""
+        },
+        {
+          "name": "RequestedAt",
+          "type": "*int64",
+          "tag": "json:\"requested_at\""
         }
       ]
     },
@@ -12217,6 +13537,31 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "ChangedFields",
+          "type": "*[]string",
+          "tag": "json:\"changed_fields\""
+        },
+        {
+          "name": "Enabled",
+          "type": "*bool",
+          "tag": "json:\"enabled\""
+        },
+        {
+          "name": "ChangeReason",
+          "type": "*string",
+          "tag": "json:\"change_reason\""
+        },
+        {
+          "name": "MinimumAmountCents",
+          "type": "*int64",
+          "tag": "json:\"minimum_amount_cents\""
+        },
+        {
+          "name": "Time",
+          "type": "*string",
+          "tag": "json:\"time\""
         }
       ]
     },
@@ -12229,6 +13574,36 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*WithdrawalAutomaticSettingsChangedWebhookEventData"
+    },
+    "WithdrawalAutomaticSettingsChangedWebhookEventDataChangeReasonDestinationChanged": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"destination_changed\""
+    },
+    "WithdrawalAutomaticSettingsChangedWebhookEventDataChangeReasonDestinationInvalidated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"destination_invalidated\""
+    },
+    "WithdrawalAutomaticSettingsChangedWebhookEventDataChangeReasonDestinationRemoved": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"destination_removed\""
+    },
+    "WithdrawalAutomaticSettingsChangedWebhookEventDataChangedFieldsItemEnabled": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"enabled\""
+    },
+    "WithdrawalAutomaticSettingsChangedWebhookEventDataChangedFieldsItemMinimumAmountCents": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"minimum_amount_cents\""
+    },
+    "WithdrawalAutomaticSettingsChangedWebhookEventDataChangedFieldsItemTime": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"time\""
     },
     "WithdrawalAutomaticSettingsChangedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -12321,6 +13696,66 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "StatementID",
+          "type": "*string",
+          "tag": "json:\"statement_id\""
+        },
+        {
+          "name": "EndToEndID",
+          "type": "*string",
+          "tag": "json:\"end_to_end_id\""
+        },
+        {
+          "name": "GrossAmountCents",
+          "type": "int64",
+          "tag": "json:\"gross_amount_cents\""
+        },
+        {
+          "name": "FeeCents",
+          "type": "int64",
+          "tag": "json:\"fee_cents\""
+        },
+        {
+          "name": "NetAmountCents",
+          "type": "int64",
+          "tag": "json:\"net_amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "DestinationID",
+          "type": "*string",
+          "tag": "json:\"destination_id\""
+        },
+        {
+          "name": "Automatic",
+          "type": "*bool",
+          "tag": "json:\"automatic\""
+        },
+        {
+          "name": "RequestedAt",
+          "type": "*int64",
+          "tag": "json:\"requested_at\""
+        },
+        {
+          "name": "AcceptedAt",
+          "type": "*int64",
+          "tag": "json:\"accepted_at\""
+        },
+        {
+          "name": "EffectiveAt",
+          "type": "*int64",
+          "tag": "json:\"effective_at\""
+        },
+        {
+          "name": "FinancialAt",
+          "type": "*int64",
+          "tag": "json:\"financial_at\""
         }
       ]
     },
@@ -12482,6 +13917,21 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "DestinationID",
+          "type": "*string",
+          "tag": "json:\"destination_id\""
+        },
+        {
+          "name": "PreviousDestinationID",
+          "type": "*string",
+          "tag": "json:\"previous_destination_id\""
+        },
+        {
+          "name": "ChangeReason",
+          "type": "*string",
+          "tag": "json:\"change_reason\""
         }
       ]
     },
@@ -12494,6 +13944,21 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*WithdrawalDestinationChangedWebhookEventData"
+    },
+    "WithdrawalDestinationChangedWebhookEventDataChangeReasonInvalidated": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"invalidated\""
+    },
+    "WithdrawalDestinationChangedWebhookEventDataChangeReasonRemoved": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"removed\""
+    },
+    "WithdrawalDestinationChangedWebhookEventDataChangeReasonSelected": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"selected\""
     },
     "WithdrawalDestinationChangedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -12699,6 +14164,51 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "GrossAmountCents",
+          "type": "int64",
+          "tag": "json:\"gross_amount_cents\""
+        },
+        {
+          "name": "FeeCents",
+          "type": "int64",
+          "tag": "json:\"fee_cents\""
+        },
+        {
+          "name": "NetAmountCents",
+          "type": "int64",
+          "tag": "json:\"net_amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "DestinationID",
+          "type": "*string",
+          "tag": "json:\"destination_id\""
+        },
+        {
+          "name": "Automatic",
+          "type": "*bool",
+          "tag": "json:\"automatic\""
+        },
+        {
+          "name": "FailureReasonCode",
+          "type": "*string",
+          "tag": "json:\"failure_reason_code\""
+        },
+        {
+          "name": "RequestedAt",
+          "type": "*int64",
+          "tag": "json:\"requested_at\""
+        },
+        {
+          "name": "AcceptedAt",
+          "type": "*int64",
+          "tag": "json:\"accepted_at\""
         }
       ]
     },
@@ -12711,6 +14221,71 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*WithdrawalFailedWebhookEventData"
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeABOVEMAXIMUMWITHDRAWAL": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"ABOVE_MAXIMUM_WITHDRAWAL\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeBANKPROCESSINGFAILURE": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"BANK_PROCESSING_FAILURE\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeBANKTIMEOUT": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"BANK_TIMEOUT\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeBELOWMINIMUMWITHDRAWAL": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"BELOW_MINIMUM_WITHDRAWAL\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeBLOCKEDBALANCE": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"BLOCKED_BALANCE\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeDUPLICATEDREQUEST": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"DUPLICATED_REQUEST\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeINSUFFICIENTBALANCE": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"INSUFFICIENT_BALANCE\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeINTERNALERROR": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"INTERNAL_ERROR\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeINVALIDPIXDESTINATION": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"INVALID_PIX_DESTINATION\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeRISKPOLICYREJECTED": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"RISK_POLICY_REJECTED\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeWITHDRAWALFAILUREREASONUNAVAILABLE": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"WITHDRAWAL_FAILURE_REASON_UNAVAILABLE\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeWITHDRAWALLIMITREACHED": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"WITHDRAWAL_LIMIT_REACHED\""
+    },
+    "WithdrawalFailedWebhookEventDataFailureReasonCodeWITHDRAWALTEMPORARILYUNAVAILABLE": {
+      "kind": "const",
+      "type": "untyped string",
+      "value": "\"WITHDRAWAL_TEMPORARILY_UNAVAILABLE\""
     },
     "WithdrawalFailedWebhookEventDataPaymentMethodBoleto": {
       "kind": "const",
@@ -13150,6 +14725,36 @@
           "name": "PaymentMethod",
           "type": "*string",
           "tag": "json:\"payment_method\""
+        },
+        {
+          "name": "GrossAmountCents",
+          "type": "int64",
+          "tag": "json:\"gross_amount_cents\""
+        },
+        {
+          "name": "FeeCents",
+          "type": "int64",
+          "tag": "json:\"fee_cents\""
+        },
+        {
+          "name": "NetAmountCents",
+          "type": "int64",
+          "tag": "json:\"net_amount_cents\""
+        },
+        {
+          "name": "Currency",
+          "type": "string",
+          "tag": "json:\"currency\""
+        },
+        {
+          "name": "DestinationID",
+          "type": "*string",
+          "tag": "json:\"destination_id\""
+        },
+        {
+          "name": "Automatic",
+          "type": "*bool",
+          "tag": "json:\"automatic\""
         }
       ]
     },

@@ -1038,7 +1038,7 @@
         "type": "string",
         "pattern": "^whk_[A-Za-z0-9]+$",
         "maxLength": 26,
-        "example": "whk_1AbXiWSrsCBoaTg47OcMzC"
+        "example": "whk_ACqjPvCD3zP28ZlveXuTA"
       }
     },
     "max_body_bytes": 0
@@ -1079,7 +1079,7 @@
         "type": "string",
         "format": "uuid",
         "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+        "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
       }
     },
     "max_body_bytes": 0
@@ -1103,7 +1103,7 @@
         "type": "string",
         "format": "uuid",
         "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-        "example": "01113f18-d275-8b6f-ab82-70b8860938da"
+        "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
       }
     },
     "max_body_bytes": 16384

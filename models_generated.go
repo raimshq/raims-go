@@ -1528,7 +1528,7 @@ type CreateChargeParams struct {
 	PaymentMethodTypes Optional[[]int64] `json:"payment_method_types,omitzero"`
 	// ExternalReference Referência do pedido ou da cobrança no seu sistema. Null, vazio ou somente espaços deixam sem referência. Pode ser repetida e não evita cobranças duplicadas. É diferente da referência do cadastro do cliente.
 	ExternalReference Optional[string] `json:"external_reference,omitzero"`
-	// Metadata Dados de integração associados à cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir, enviar null ou {} cria a cobrança sem esses dados; pares com valor null não são incluídos. Texto vazio é um valor válido.
+	// Metadata Dados de integração da cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar null ou {} cria a cobrança sem esses dados. Pares com valor null são omitidos. A chave webhook_order_reference segue um formato próprio.
 	Metadata Optional[map[string]*string] `json:"metadata,omitzero"`
 }
 
@@ -2378,6 +2378,64 @@ func (v FinancialDocument) MarshalJSON() ([]byte, error) {
 	return encodeResource(v.Resource, plain(v), "FinancialDocument")
 }
 
+// ForbiddenError contains the fields defined by the public API.
+type ForbiddenError struct {
+	Resource `json:"-"`
+	// MissingPermissions Códigos das permissões que faltam na chave de API para usar o endpoint. Confira quais permissões conceder em Integração / Chaves de API no Dashboard.
+	MissingPermissions *[]string `json:"missing_permissions"`
+	// Code Código estável do erro.
+	Code string `json:"code"`
+	// Message Explicação do erro em inglês. Em validações, resume a categoria; os detalhes identificam as correções. Use os códigos para tratar a resposta.
+	Message string `json:"message"`
+	// Details Falhas em campos recebidos ou referências enviadas no corpo, com campo, código e explicação. Omitido em erros gerais e quando não há correção de campo a indicar.
+	Details *[]FieldError `json:"details"`
+}
+
+// UnmarshalJSON validates and reads the public ForbiddenError response.
+func (v *ForbiddenError) UnmarshalJSON(data []byte) error {
+	type plain ForbiddenError
+	var decoded plain
+	resource, err := decodeResource(data, "ForbiddenError", &decoded)
+	if err != nil {
+		return err
+	}
+	*v = ForbiddenError(decoded)
+	v.Resource = resource
+	return nil
+}
+
+// MarshalJSON encodes typed fields and future fields, preserving received field presence.
+func (v ForbiddenError) MarshalJSON() ([]byte, error) {
+	type plain ForbiddenError
+	return encodeResource(v.Resource, plain(v), "ForbiddenError")
+}
+
+// ForbiddenErrorResponse contains the fields defined by the public API.
+type ForbiddenErrorResponse struct {
+	Resource `json:"-"`
+	// Error Código e explicação do erro retornado pela API.
+	Error ForbiddenError `json:"error"`
+}
+
+// UnmarshalJSON validates and reads the public ForbiddenErrorResponse response.
+func (v *ForbiddenErrorResponse) UnmarshalJSON(data []byte) error {
+	type plain ForbiddenErrorResponse
+	var decoded plain
+	resource, err := decodeResource(data, "ForbiddenErrorResponse", &decoded)
+	if err != nil {
+		return err
+	}
+	*v = ForbiddenErrorResponse(decoded)
+	v.Resource = resource
+	return nil
+}
+
+// MarshalJSON encodes typed fields and future fields, preserving received field presence.
+func (v ForbiddenErrorResponse) MarshalJSON() ([]byte, error) {
+	type plain ForbiddenErrorResponse
+	return encodeResource(v.Resource, plain(v), "ForbiddenErrorResponse")
+}
+
 // GetBalanceForecastParams contains the fields defined by the public API.
 type GetBalanceForecastParams struct {
 	// Period Período das datas previstas de recebimento, pelo calendário de São Paulo. Inclui hoje e os dias anteriores conforme a opção. Não consulta vencimentos nem projeta os próximos dias. Padrão: "today". Exemplo: "last_7_days".
@@ -2550,13 +2608,13 @@ type ListWebhookDeliveriesParams struct {
 	WebhookID Optional[string] `json:"webhook_id,omitzero"`
 	// EventType Filtra pelo código do evento recebido pelo webhook. Comprimento máximo: 100. Exemplo: "charge.paid".
 	EventType Optional[string] `json:"event_type,omitzero"`
-	// EventID Filtra as entregas de um evento pelo seu identificador. Inclui as entregas originais e os reenvios desse evento. Mantenha o valor ao navegar por cursor. Exemplo: "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb".
+	// EventID Filtra as entregas de um evento pelo seu identificador. Inclui as entregas originais e os reenvios desse evento. Mantenha o valor ao navegar por cursor. Exemplo: "608bdfab-f0e2-84a4-8554-028dcb9b2e4b".
 	EventID Optional[string] `json:"event_id,omitzero"`
 	// Status Filtra pela situação atual da entrega. Comprimento máximo: 32. Exemplo: "delivered".
 	Status Optional[string] `json:"status,omitzero"`
-	// CreatedGte Inclui entregas criadas a partir deste instante, em segundos Unix UTC. O filtro considera a criação da entrega, não a data do evento original. Mínimo: 0. Máximo: 253402300799. Exemplo: 1792281600.
+	// CreatedGte Inclui entregas criadas a partir deste instante, em segundos Unix UTC. O filtro considera a criação da entrega, não a data do evento original. Mínimo: 0. Máximo: 253402300799. Exemplo: 1792067400.
 	CreatedGte Optional[int64] `json:"created_gte,omitzero"`
-	// CreatedLte Inclui entregas criadas até este instante, em segundos Unix UTC. O filtro considera a criação da entrega, não o horário da última tentativa. Mínimo: 0. Máximo: 253402300799. Exemplo: 1792368000.
+	// CreatedLte Inclui entregas criadas até este instante, em segundos Unix UTC. O filtro considera a criação da entrega, não o horário da última tentativa. Mínimo: 0. Máximo: 253402300799. Exemplo: 1792153800.
 	CreatedLte Optional[int64] `json:"created_lte,omitzero"`
 }
 
@@ -2580,11 +2638,11 @@ type ListWebhookEventsParams struct {
 	Before Optional[string] `json:"before,omitzero"`
 	// EventType Filtra pelo nome do evento, como charge.paid. Comprimento máximo: 100. Exemplo: "charge.paid".
 	EventType Optional[string] `json:"event_type,omitzero"`
-	// ResourceID Filtra pelo identificador público em data.id no corpo do evento. Comprimento máximo: 128. Exemplo: "ch_3AbHiWSrsZBoaTg47OcMzC".
+	// ResourceID Filtra pelo identificador público em data.id no corpo do evento. Comprimento máximo: 128. Exemplo: "ch_2esdOhHw8BFarL6TfOwh6".
 	ResourceID Optional[string] `json:"resource_id,omitzero"`
 	// CreatedGte Filtra eventos criados a partir deste instante, inclusive, em segundos Unix UTC. Mínimo: 0. Máximo: 253402300799. Exemplo: 1767225600.
 	CreatedGte Optional[int64] `json:"created_gte,omitzero"`
-	// CreatedLte Filtra eventos criados até este instante, inclusive, em segundos Unix UTC. Se informar created_gte, este valor deve ser maior ou igual a ele. Mínimo: 0. Máximo: 253402300799. Exemplo: 1791936000.
+	// CreatedLte Filtra eventos criados até este instante, inclusive, em segundos Unix UTC. Se informar created_gte, este valor deve ser maior ou igual a ele. Mínimo: 0. Máximo: 253402300799. Exemplo: 1792153800.
 	CreatedLte Optional[int64] `json:"created_lte,omitzero"`
 }
 
@@ -3632,7 +3690,7 @@ type UpdateChargeParams struct {
 	Description Optional[string] `json:"description,omitzero"`
 	// ExternalReference Referência do pedido ou da cobrança no seu sistema. Omita para manter o valor atual; envie null ou texto vazio para removê-lo. Pode ser repetida em outras cobranças e é independente da referência do cliente.
 	ExternalReference Optional[string] `json:"external_reference,omitzero"`
-	// Metadata Dados de integração associados ao recurso. Informe pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados; null remove todos os pares, e null em uma chave remove somente essa chave. Texto vazio é um valor válido.
+	// Metadata Dados de integração da cobrança. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados. Envie null no mapa para remover todos os pares ou null em uma chave para remover só essa chave. A chave webhook_order_reference segue um formato próprio.
 	Metadata Optional[map[string]*string] `json:"metadata,omitzero"`
 }
 
@@ -3721,7 +3779,7 @@ type Webhook struct {
 	Events []string `json:"events"`
 	// IsActive Indica se o webhook está ativo para receber eventos.
 	IsActive bool `json:"is_active"`
-	// DisabledReason Motivo da desativação: manual para uma ação do cliente; continuous_failure pode aparecer em cadastros desativados anteriormente por falhas. Retorna null quando o webhook está ativo.
+	// DisabledReason Motivo da desativação do webhook. `manual` indica uma ação do cliente. `continuous_failure` indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é `null` quando o webhook está ativo.
 	DisabledReason *string `json:"disabled_reason"`
 	// DisabledAt Instante da desativação, em segundos Unix UTC, ou null quando o webhook está ativo ou essa data não foi registrada.
 	DisabledAt *int64 `json:"disabled_at"`
@@ -3981,7 +4039,7 @@ type WebhookCreated struct {
 	Events []string `json:"events"`
 	// IsActive Indica se o webhook está ativo para receber eventos.
 	IsActive bool `json:"is_active"`
-	// DisabledReason Motivo da desativação: manual para uma ação do cliente; continuous_failure pode aparecer em cadastros desativados anteriormente por falhas. Retorna null quando o webhook está ativo.
+	// DisabledReason Motivo da desativação do webhook. `manual` indica uma ação do cliente. `continuous_failure` indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é `null` quando o webhook está ativo.
 	DisabledReason *string `json:"disabled_reason"`
 	// DisabledAt Instante da desativação, em segundos Unix UTC, ou null quando o webhook está ativo ou essa data não foi registrada.
 	DisabledAt *int64 `json:"disabled_at"`
@@ -5233,6 +5291,8 @@ type BoletoCompensatedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 }
@@ -5277,6 +5337,8 @@ type BoletoOverpaymentReceivedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
@@ -5323,6 +5385,8 @@ type BoletoPartialSettlementDetectedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 }
@@ -5361,6 +5425,8 @@ type ChargeCanceledWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// FailureReasonCode is defined by the public API.
@@ -5405,6 +5471,8 @@ type ChargeCreatedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// CustomerID is defined by the public API.
@@ -5447,6 +5515,8 @@ type ChargeExpiredWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 }
@@ -5485,6 +5555,8 @@ type ChargeFailedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// FailureReasonCode is defined by the public API.
@@ -5543,6 +5615,8 @@ type ChargeFullyRefundedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
@@ -5597,6 +5671,8 @@ type ChargePaidWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// CustomerID Identificador público do cliente vinculado à cobrança no momento da confirmação do pagamento.
@@ -5655,6 +5731,8 @@ type ChargePartiallyRefundedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
@@ -5697,6 +5775,8 @@ type ChargePaymentInstructionsAvailableWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// PixExpiresAt Vencimento do Pix emitido, em segundos Unix UTC.
@@ -5735,6 +5815,8 @@ type ChargePaymentInstructionsFailedWebhookEventData struct {
 	PaymentLinkID *string `json:"payment_link_id"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// FailureReasonCode is defined by the public API.
 	FailureReasonCode *string `json:"failure_reason_code"`
 }
@@ -5769,8 +5851,12 @@ type ChargeUpdatedWebhookEventData struct {
 	PaymentMethod *string `json:"payment_method"`
 	// IntegrationReference is defined by the public API.
 	IntegrationReference *string `json:"integration_reference"`
+	// OrderReference Referência do pedido informada em metadata.webhook_order_reference.
+	OrderReference *string `json:"order_reference"`
 	// IntegrationReferenceCleared Indica que a edição retirou a referência de integração antes publicada.
 	IntegrationReferenceCleared *bool `json:"integration_reference_cleared"`
+	// OrderReferenceCleared Indica que a edição retirou a referência do pedido antes publicada.
+	OrderReferenceCleared *bool `json:"order_reference_cleared"`
 	// DueDate is defined by the public API.
 	DueDate *int64 `json:"due_date"`
 	// ChangedFields is defined by the public API.
@@ -5975,6 +6061,8 @@ type DisputeFundsDebitedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// ChargeIntegrationReference Referência de integração da cobrança vinculada no momento da devolução.
 	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// ChargeOrderReference Referência do pedido da cobrança vinculada quando o evento foi registrado.
+	ChargeOrderReference *string `json:"charge_order_reference"`
 	// HoldStatementID Identificador do lançamento do bloqueio original, quando o vínculo estiver comprovado.
 	HoldStatementID *string `json:"hold_statement_id"`
 	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
@@ -6241,6 +6329,8 @@ type RefundAcceptedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
 	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// ChargeOrderReference Referência do pedido da cobrança vinculada quando o evento foi registrado.
+	ChargeOrderReference *string `json:"charge_order_reference"`
 }
 
 // UnmarshalJSON validates and reads the public RefundAcceptedWebhookEventData response.
@@ -6289,6 +6379,8 @@ type RefundCompletedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
 	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// ChargeOrderReference Referência do pedido da cobrança vinculada quando o evento foi registrado.
+	ChargeOrderReference *string `json:"charge_order_reference"`
 	// FinancialAt Data financeira usada no lançamento do extrato, em segundos Unix UTC.
 	FinancialAt *int64 `json:"financial_at"`
 }
@@ -6329,6 +6421,8 @@ type RefundFailedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
 	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// ChargeOrderReference Referência do pedido da cobrança vinculada quando o evento foi registrado.
+	ChargeOrderReference *string `json:"charge_order_reference"`
 	// FailureReasonCode is defined by the public API.
 	FailureReasonCode *string `json:"failure_reason_code"`
 }
@@ -6369,6 +6463,8 @@ type RefundReconciliationRequiredWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
 	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// ChargeOrderReference Referência do pedido da cobrança vinculada quando o evento foi registrado.
+	ChargeOrderReference *string `json:"charge_order_reference"`
 	// DispatchedAt Instante em que a Raims registrou a tentativa de envio do estorno, em segundos Unix UTC.
 	DispatchedAt *int64 `json:"dispatched_at"`
 }
@@ -6409,6 +6505,8 @@ type RefundRequestedWebhookEventData struct {
 	Currency *string `json:"currency"`
 	// ChargeIntegrationReference Referência de integração da cobrança vinculada quando o evento foi registrado.
 	ChargeIntegrationReference *string `json:"charge_integration_reference"`
+	// ChargeOrderReference Referência do pedido da cobrança vinculada quando o evento foi registrado.
+	ChargeOrderReference *string `json:"charge_order_reference"`
 }
 
 // UnmarshalJSON validates and reads the public RefundRequestedWebhookEventData response.

@@ -947,6 +947,11 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "DueDate",
           "type": "*int64",
           "tag": "json:\"due_date\""
@@ -1096,6 +1101,11 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "DueDate",
           "type": "*int64",
           "tag": "json:\"due_date\""
@@ -1238,6 +1248,11 @@
           "name": "IntegrationReference",
           "type": "*string",
           "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
         },
         {
           "name": "DueDate",
@@ -1587,6 +1602,11 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "DueDate",
           "type": "*int64",
           "tag": "json:\"due_date\""
@@ -1848,6 +1868,11 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "DueDate",
           "type": "*int64",
           "tag": "json:\"due_date\""
@@ -2002,6 +2027,11 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "DueDate",
           "type": "*int64",
           "tag": "json:\"due_date\""
@@ -2134,6 +2164,11 @@
           "name": "IntegrationReference",
           "type": "*string",
           "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
         },
         {
           "name": "DueDate",
@@ -2318,6 +2353,11 @@
           "name": "IntegrationReference",
           "type": "*string",
           "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
         },
         {
           "name": "DueDate",
@@ -2695,6 +2735,11 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "DueDate",
           "type": "*int64",
           "tag": "json:\"due_date\""
@@ -2877,6 +2922,11 @@
           "name": "IntegrationReference",
           "type": "*string",
           "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
         },
         {
           "name": "DueDate",
@@ -3150,6 +3200,11 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "DueDate",
           "type": "*int64",
           "tag": "json:\"due_date\""
@@ -3282,6 +3337,11 @@
           "name": "IntegrationReference",
           "type": "*string",
           "tag": "json:\"integration_reference\""
+        },
+        {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
         },
         {
           "name": "FailureReasonCode",
@@ -3838,9 +3898,19 @@
           "tag": "json:\"integration_reference\""
         },
         {
+          "name": "OrderReference",
+          "type": "*string",
+          "tag": "json:\"order_reference\""
+        },
+        {
           "name": "IntegrationReferenceCleared",
           "type": "*bool",
           "tag": "json:\"integration_reference_cleared\""
+        },
+        {
+          "name": "OrderReferenceCleared",
+          "type": "*bool",
+          "tag": "json:\"order_reference_cleared\""
         },
         {
           "name": "DueDate",
@@ -6125,6 +6195,11 @@
           "tag": "json:\"charge_integration_reference\""
         },
         {
+          "name": "ChargeOrderReference",
+          "type": "*string",
+          "tag": "json:\"charge_order_reference\""
+        },
+        {
           "name": "HoldStatementID",
           "type": "*string",
           "tag": "json:\"hold_statement_id\""
@@ -7070,6 +7145,75 @@
       "kind": "method",
       "type": "func([]byte) error",
       "receiver": "*FinancialDocument"
+    },
+    "ForbiddenError": {
+      "kind": "type",
+      "type": "struct",
+      "fields": [
+        {
+          "name": "Resource",
+          "type": "Resource",
+          "tag": "json:\"-\"",
+          "embedded": true
+        },
+        {
+          "name": "MissingPermissions",
+          "type": "*[]string",
+          "tag": "json:\"missing_permissions\""
+        },
+        {
+          "name": "Code",
+          "type": "string",
+          "tag": "json:\"code\""
+        },
+        {
+          "name": "Message",
+          "type": "string",
+          "tag": "json:\"message\""
+        },
+        {
+          "name": "Details",
+          "type": "*[]FieldError",
+          "tag": "json:\"details\""
+        }
+      ]
+    },
+    "ForbiddenError.MarshalJSON": {
+      "kind": "method",
+      "type": "func() ([]byte, error)",
+      "receiver": "ForbiddenError"
+    },
+    "ForbiddenError.UnmarshalJSON": {
+      "kind": "method",
+      "type": "func([]byte) error",
+      "receiver": "*ForbiddenError"
+    },
+    "ForbiddenErrorResponse": {
+      "kind": "type",
+      "type": "struct",
+      "fields": [
+        {
+          "name": "Resource",
+          "type": "Resource",
+          "tag": "json:\"-\"",
+          "embedded": true
+        },
+        {
+          "name": "Error",
+          "type": "ForbiddenError",
+          "tag": "json:\"error\""
+        }
+      ]
+    },
+    "ForbiddenErrorResponse.MarshalJSON": {
+      "kind": "method",
+      "type": "func() ([]byte, error)",
+      "receiver": "ForbiddenErrorResponse"
+    },
+    "ForbiddenErrorResponse.UnmarshalJSON": {
+      "kind": "method",
+      "type": "func([]byte) error",
+      "receiver": "*ForbiddenErrorResponse"
     },
     "GetBalanceForecastParams": {
       "kind": "type",
@@ -9367,6 +9511,11 @@
           "name": "ChargeIntegrationReference",
           "type": "*string",
           "tag": "json:\"charge_integration_reference\""
+        },
+        {
+          "name": "ChargeOrderReference",
+          "type": "*string",
+          "tag": "json:\"charge_order_reference\""
         }
       ]
     },
@@ -9516,6 +9665,11 @@
           "name": "ChargeIntegrationReference",
           "type": "*string",
           "tag": "json:\"charge_integration_reference\""
+        },
+        {
+          "name": "ChargeOrderReference",
+          "type": "*string",
+          "tag": "json:\"charge_order_reference\""
         },
         {
           "name": "FinancialAt",
@@ -9707,6 +9861,11 @@
           "name": "ChargeIntegrationReference",
           "type": "*string",
           "tag": "json:\"charge_integration_reference\""
+        },
+        {
+          "name": "ChargeOrderReference",
+          "type": "*string",
+          "tag": "json:\"charge_order_reference\""
         },
         {
           "name": "FailureReasonCode",
@@ -10019,6 +10178,11 @@
           "tag": "json:\"charge_integration_reference\""
         },
         {
+          "name": "ChargeOrderReference",
+          "type": "*string",
+          "tag": "json:\"charge_order_reference\""
+        },
+        {
           "name": "DispatchedAt",
           "type": "*int64",
           "tag": "json:\"dispatched_at\""
@@ -10146,6 +10310,11 @@
           "name": "ChargeIntegrationReference",
           "type": "*string",
           "tag": "json:\"charge_integration_reference\""
+        },
+        {
+          "name": "ChargeOrderReference",
+          "type": "*string",
+          "tag": "json:\"charge_order_reference\""
         }
       ]
     },
@@ -11614,7 +11783,7 @@
     "Version": {
       "kind": "const",
       "type": "untyped string",
-      "value": "\"0.4.0\""
+      "value": "\"0.5.0\""
     },
     "Webhook": {
       "kind": "type",

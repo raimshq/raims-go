@@ -34,7 +34,7 @@ Generated from the pinned public contract. `Params` uses `Set(value)` to send a 
 | `Customers.DeleteBatch` | `DELETE /v1/customers` | `RemoveCustomersParams` | `CustomerBatchDeleted` | 200 | Sandbox, Production | Yes |
 | `Disputes.List` | `GET /v1/disputes` | `ListDisputesParams` | `DisputeListResponse` | 200 | Sandbox, Production | No |
 | `Disputes.Get` | `GET /v1/disputes/{id}` | `none` | `Dispute` | 200 | Sandbox, Production | No |
-| `PaymentLinks.Create` | `POST /v1/payment_links` | `CreatePaymentLinkParams` | `PaymentLink` | 200, 201 | Sandbox, Production | Yes |
+| `PaymentLinks.Create` | `POST /v1/payment_links` | `CreatePaymentLinkParams` | `PaymentLink` | 201 | Sandbox, Production | Yes |
 | `PaymentLinks.List` | `GET /v1/payment_links` | `ListPaymentLinksParams` | `PaymentLinkListResponse` | 200 | Sandbox, Production | No |
 | `PaymentLinks.Get` | `GET /v1/payment_links/{id}` | `none` | `PaymentLinkDetails` | 200 | Sandbox, Production | No |
 | `PaymentLinks.Update` | `PATCH /v1/payment_links/{id}` | `UpdatePaymentLinkParams` | `PaymentLink` | 200 | Sandbox, Production | Yes |

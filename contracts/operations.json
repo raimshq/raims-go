@@ -618,7 +618,6 @@
     "body": true,
     "body_required": true,
     "responses": {
-      "200": "PaymentLink",
       "201": "PaymentLink"
     },
     "environments": [

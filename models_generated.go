@@ -1590,13 +1590,21 @@ type CreateCustomerParams struct {
 
 // CreatePaymentLinkParams contains the fields defined by the public API.
 type CreatePaymentLinkParams struct {
-	// ChargeID Identificador da cobrança existente. O link utiliza o cliente, o valor e o vencimento dessa cobrança.
-	ChargeID Optional[string] `json:"charge_id,omitzero"`
-	// SuccessRedirectURL URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente.
+	// AmountCents Valor da compra em centavos de real.
+	AmountCents Optional[int64] `json:"amount_cents,omitzero"`
+	// DueDate Validade do link em segundos Unix UTC.
+	DueDate Optional[int64] `json:"due_date,omitzero"`
+	// Title Título mostrado no checkout.
+	Title Optional[string] `json:"title,omitzero"`
+	// Description Descrição opcional da compra.
+	Description Optional[string] `json:"description,omitzero"`
+	// ExternalReference Identificador da compra no seu sistema, gravado na cobrança quando o pagador confirma.
+	ExternalReference Optional[string] `json:"external_reference,omitzero"`
+	// SuccessRedirectURL URL de retorno após pagamento confirmado.
 	SuccessRedirectURL Optional[string] `json:"success_redirect_url,omitzero"`
-	// CancelRedirectURL URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente.
+	// CancelRedirectURL URL para voltar ao site. Voltar ao site preserva o link e a cobrança.
 	CancelRedirectURL Optional[string] `json:"cancel_redirect_url,omitzero"`
-	// PaymentMethodTypes Meios permitidos no link. Omitir preserva a configuração; null remove a configuração própria. Uma lista limita os meios do checkout e não amplia os permitidos pela cobrança.
+	// PaymentMethodTypes Meios aceitos no checkout. O padrão é Pix.
 	PaymentMethodTypes Optional[[]int64] `json:"payment_method_types,omitzero"`
 }
 
@@ -2689,9 +2697,9 @@ type PaymentLink struct {
 	Resource `json:"-"`
 	// ID Identificador público do link de pagamento.
 	ID string `json:"id"`
-	// ChargeID Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros.
-	ChargeID string `json:"charge_id"`
-	// URL URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link.
+	// ChargeID Identificador da cobrança. Retorna null enquanto o link aguarda o pagador.
+	ChargeID *string `json:"charge_id"`
+	// URL URL do checkout hospedado. Permanece a mesma após a criação da cobrança.
 	URL string `json:"url"`
 	// SuccessRedirectURL URL de retorno após a confirmação do pagamento, ou null quando não configurada.
 	SuccessRedirectURL *string `json:"success_redirect_url"`
@@ -2765,9 +2773,9 @@ type PaymentLinkDetails struct {
 	Resource `json:"-"`
 	// ID Identificador público do link de pagamento.
 	ID string `json:"id"`
-	// ChargeID Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros.
-	ChargeID string `json:"charge_id"`
-	// URL URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link.
+	// ChargeID Identificador da cobrança. Retorna null enquanto o link aguarda o pagador.
+	ChargeID *string `json:"charge_id"`
+	// URL URL do checkout hospedado. Permanece a mesma após a criação da cobrança.
 	URL string `json:"url"`
 	// SuccessRedirectURL URL de retorno após a confirmação do pagamento, ou null quando não configurada.
 	SuccessRedirectURL *string `json:"success_redirect_url"`

@@ -256,7 +256,7 @@ func (s *DisputesService) Get(ctx context.Context, id string, options ...Request
 // PaymentLinksService provides the endpoints available through Client.PaymentLinks.
 type PaymentLinksService struct{ client *Client }
 
-// Create Criar ou recuperar um link de pagamento
+// Create Criar link de pagamento
 func (s *PaymentLinksService) Create(ctx context.Context, params *CreatePaymentLinkParams, options ...RequestOption) (*PaymentLink, error) {
 	return request[PaymentLink](ctx, s.client, "CreatePaymentLink", nil, params, options...)
 }

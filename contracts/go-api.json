@@ -4628,9 +4628,29 @@
       "type": "struct",
       "fields": [
         {
-          "name": "ChargeID",
+          "name": "AmountCents",
+          "type": "Optional[int64]",
+          "tag": "json:\"amount_cents,omitzero\""
+        },
+        {
+          "name": "DueDate",
+          "type": "Optional[int64]",
+          "tag": "json:\"due_date,omitzero\""
+        },
+        {
+          "name": "Title",
           "type": "Optional[string]",
-          "tag": "json:\"charge_id,omitzero\""
+          "tag": "json:\"title,omitzero\""
+        },
+        {
+          "name": "Description",
+          "type": "Optional[string]",
+          "tag": "json:\"description,omitzero\""
+        },
+        {
+          "name": "ExternalReference",
+          "type": "Optional[string]",
+          "tag": "json:\"external_reference,omitzero\""
         },
         {
           "name": "SuccessRedirectURL",
@@ -8389,7 +8409,7 @@
         },
         {
           "name": "ChargeID",
-          "type": "string",
+          "type": "*string",
           "tag": "json:\"charge_id\""
         },
         {
@@ -8595,7 +8615,7 @@
         },
         {
           "name": "ChargeID",
-          "type": "string",
+          "type": "*string",
           "tag": "json:\"charge_id\""
         },
         {
@@ -11783,7 +11803,7 @@
     "Version": {
       "kind": "const",
       "type": "untyped string",
-      "value": "\"0.5.0\""
+      "value": "\"0.6.0\""
     },
     "Webhook": {
       "kind": "type",

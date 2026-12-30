@@ -124,6 +124,11 @@ func (s *ChargesService) GetBoleto(ctx context.Context, id string, options ...Re
 	return request[FinancialDocument](ctx, s.client, "GetChargeBoleto", map[string]string{"id": id}, nil, options...)
 }
 
+// GetBoletoLimits Consultar cota mensal de boleto
+func (s *ChargesService) GetBoletoLimits(ctx context.Context, options ...RequestOption) (*BoletoLimits, error) {
+	return request[BoletoLimits](ctx, s.client, "GetBoletoLimits", nil, nil, options...)
+}
+
 // CreateRefund Solicitar estorno
 func (s *ChargesService) CreateRefund(ctx context.Context, id string, params *CreateRefundParams, options ...RequestOption) (*Refund, error) {
 	return request[Refund](ctx, s.client, "CreateRefund", map[string]string{"id": id}, params, options...)

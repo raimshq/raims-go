@@ -22,6 +22,7 @@ Generated from the pinned public contract. `Params` uses `Set(value)` to send a 
 | `Charges.GetPayment` | `GET /v1/charges/{id}/payment` | `none` | `PaymentReceipt` | 200 | Sandbox, Production | No |
 | `Charges.GetReceipt` | `GET /v1/charges/{id}/receipt` | `none` | `FinancialDocument` | 200 | Sandbox, Production | No |
 | `Charges.GetBoleto` | `GET /v1/charges/{id}/boleto` | `none` | `FinancialDocument` | 200 | Sandbox, Production | No |
+| `Charges.GetBoletoLimits` | `GET /v1/charges/boleto/limits` | `none` | `BoletoLimits` | 200 | Sandbox, Production | No |
 | `Charges.CreateRefund` | `POST /v1/charges/{id}/refunds` | `CreateRefundParams` | `Refund` | 200, 202 | Sandbox, Production | Yes |
 | `Charges.ListRefunds` | `GET /v1/charges/{id}/refunds` | `ListChargeRefundsParams` | `RefundListResponse` | 200 | Sandbox, Production | No |
 | `Charges.GetRefundEligibility` | `GET /v1/charges/{id}/refund_eligibility` | `none` | `RefundEligibility` | 200 | Sandbox, Production | No |

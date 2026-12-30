@@ -372,6 +372,68 @@ func (v BoletoCompensatedWebhookEvent) MarshalJSON() ([]byte, error) {
 	return encodeResource(v.Resource, plain(v), "BoletoCompensatedWebhookEvent")
 }
 
+// BoletoLimits contains the fields defined by the public API.
+type BoletoLimits struct {
+	Resource `json:"-"`
+	// Limits Cota de Produção. No Sandbox, o valor é null.
+	Limits *BoletoMonthLimits `json:"limits"`
+}
+
+// UnmarshalJSON validates and reads the public BoletoLimits response.
+func (v *BoletoLimits) UnmarshalJSON(data []byte) error {
+	type plain BoletoLimits
+	var decoded plain
+	resource, err := decodeResource(data, "BoletoLimits", &decoded)
+	if err != nil {
+		return err
+	}
+	*v = BoletoLimits(decoded)
+	v.Resource = resource
+	return nil
+}
+
+// MarshalJSON encodes typed fields and future fields, preserving received field presence.
+func (v BoletoLimits) MarshalJSON() ([]byte, error) {
+	type plain BoletoLimits
+	return encodeResource(v.Resource, plain(v), "BoletoLimits")
+}
+
+// BoletoMonthLimits contains the fields defined by the public API.
+type BoletoMonthLimits struct {
+	Resource `json:"-"`
+	// Month Competência civil de São Paulo, no formato AAAA-MM.
+	Month string `json:"month"`
+	// MonthlyLimit Limite vigente para a empresa na competência.
+	MonthlyLimit int64 `json:"monthly_limit"`
+	// Reserved Vagas reservadas por emissões em andamento.
+	Reserved int64 `json:"reserved"`
+	// Consumed Vagas já consumidas por emissões.
+	Consumed int64 `json:"consumed"`
+	// Remaining Vagas disponíveis no instante da consulta, descontando reservas e emissões.
+	Remaining int64 `json:"remaining"`
+	// PeriodEndsAt Fim exclusivo da competência em segundos Unix UTC.
+	PeriodEndsAt int64 `json:"period_ends_at"`
+}
+
+// UnmarshalJSON validates and reads the public BoletoMonthLimits response.
+func (v *BoletoMonthLimits) UnmarshalJSON(data []byte) error {
+	type plain BoletoMonthLimits
+	var decoded plain
+	resource, err := decodeResource(data, "BoletoMonthLimits", &decoded)
+	if err != nil {
+		return err
+	}
+	*v = BoletoMonthLimits(decoded)
+	v.Resource = resource
+	return nil
+}
+
+// MarshalJSON encodes typed fields and future fields, preserving received field presence.
+func (v BoletoMonthLimits) MarshalJSON() ([]byte, error) {
+	type plain BoletoMonthLimits
+	return encodeResource(v.Resource, plain(v), "BoletoMonthLimits")
+}
+
 // BoletoOverpaymentReceivedWebhookEvent contains the fields defined by the public API.
 type BoletoOverpaymentReceivedWebhookEvent struct {
 	Resource `json:"-"`

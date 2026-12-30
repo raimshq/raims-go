@@ -356,6 +356,23 @@
     },
     "max_body_bytes": 0
   },
+  "GetBoletoLimits": {
+    "method": "GET",
+    "path": "/v1/charges/boleto/limits",
+    "params": "",
+    "body": false,
+    "body_required": false,
+    "responses": {
+      "200": "BoletoLimits"
+    },
+    "environments": [
+      "Sandbox",
+      "Production"
+    ],
+    "idempotency": false,
+    "path_parameters": {},
+    "max_body_bytes": 0
+  },
   "CreateRefund": {
     "method": "POST",
     "path": "/v1/charges/{id}/refunds",

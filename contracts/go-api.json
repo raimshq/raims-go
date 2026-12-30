@@ -998,6 +998,85 @@
       "type": "untyped string",
       "value": "\"sandbox\""
     },
+    "BoletoLimits": {
+      "kind": "type",
+      "type": "struct",
+      "fields": [
+        {
+          "name": "Resource",
+          "type": "Resource",
+          "tag": "json:\"-\"",
+          "embedded": true
+        },
+        {
+          "name": "Limits",
+          "type": "*BoletoMonthLimits",
+          "tag": "json:\"limits\""
+        }
+      ]
+    },
+    "BoletoLimits.MarshalJSON": {
+      "kind": "method",
+      "type": "func() ([]byte, error)",
+      "receiver": "BoletoLimits"
+    },
+    "BoletoLimits.UnmarshalJSON": {
+      "kind": "method",
+      "type": "func([]byte) error",
+      "receiver": "*BoletoLimits"
+    },
+    "BoletoMonthLimits": {
+      "kind": "type",
+      "type": "struct",
+      "fields": [
+        {
+          "name": "Resource",
+          "type": "Resource",
+          "tag": "json:\"-\"",
+          "embedded": true
+        },
+        {
+          "name": "Month",
+          "type": "string",
+          "tag": "json:\"month\""
+        },
+        {
+          "name": "MonthlyLimit",
+          "type": "int64",
+          "tag": "json:\"monthly_limit\""
+        },
+        {
+          "name": "Reserved",
+          "type": "int64",
+          "tag": "json:\"reserved\""
+        },
+        {
+          "name": "Consumed",
+          "type": "int64",
+          "tag": "json:\"consumed\""
+        },
+        {
+          "name": "Remaining",
+          "type": "int64",
+          "tag": "json:\"remaining\""
+        },
+        {
+          "name": "PeriodEndsAt",
+          "type": "int64",
+          "tag": "json:\"period_ends_at\""
+        }
+      ]
+    },
+    "BoletoMonthLimits.MarshalJSON": {
+      "kind": "method",
+      "type": "func() ([]byte, error)",
+      "receiver": "BoletoMonthLimits"
+    },
+    "BoletoMonthLimits.UnmarshalJSON": {
+      "kind": "method",
+      "type": "func([]byte) error",
+      "receiver": "*BoletoMonthLimits"
+    },
     "BoletoOverpaymentReceivedWebhookEvent": {
       "kind": "type",
       "type": "struct",
@@ -4006,6 +4085,11 @@
     "ChargesService.GetBoleto": {
       "kind": "method",
       "type": "func(context.Context, string, ...RequestOption) (*FinancialDocument, error)",
+      "receiver": "*ChargesService"
+    },
+    "ChargesService.GetBoletoLimits": {
+      "kind": "method",
+      "type": "func(context.Context, ...RequestOption) (*BoletoLimits, error)",
       "receiver": "*ChargesService"
     },
     "ChargesService.GetPayment": {
@@ -11803,7 +11887,7 @@
     "Version": {
       "kind": "const",
       "type": "untyped string",
-      "value": "\"0.6.0\""
+      "value": "\"0.7.0\""
     },
     "Webhook": {
       "kind": "type",
